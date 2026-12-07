@@ -2,7 +2,7 @@
 
 Signé : Taktak.
 
-2026-12-06 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon) | Clone pppmtl rebrandé Déjeuner Montréal : tests 275 verts, build OK | Matt : domaine, Clover LIVE, logo/photos ; voir docs/TASK_QUEUE.md
+2026-12-06 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon), SHA 7b92475, CI verte | Clone pppmtl rebrandé Déjeuner Montréal : tests 275 verts, build OK | Matt : domaine, Clover LIVE, logo/photos ; voir docs/TASK_QUEUE.md
 
 ## 2026-12-06 — clone pppmtl finalisé (vérifié)
 
