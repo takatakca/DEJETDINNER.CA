@@ -1,40 +1,24 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+# AGENTS.md — Déjeuner Montréal (DEJETDINNER.CA)
 
-## Work log rule (every agent: Claude, Codex, Cursor, people)
+Site de **Déjeuner Montréal**, cloné de la base de code `takatakca/pppmtl` (voir `docs/DECISIONS.md`). Notes signées Taktak.
 
-Cheap to follow: read only what is listed here.
+## Règles du propriétaire (Matt) — toujours
 
-1. **Before you start:** read the top of the log (`head -40 WORKLOG.md`) and the titles of open pull requests (`gh pr list`). If a line for the same work is `active` or has an open PR, do not redo it: continue that branch or pick other work.
-2. **Claim it:** add one line at the top of the log with status `active`.
-3. **Before you stop:** update your line with the status (`done`, `PR #n`, `blocked: reason`) and the next step. Commit and push it with your work. Never stop with unlogged work.
-4. One line per piece of work, newest first. Details go in the PR, not the log.
+- Aucun achat. Aucun envoi externe sans « oui » de Matt par item. **LIVE seulement, jamais de mode test.**
+- Pas de WordPress. **MongoDB interdit** : PostgreSQL sur Coolify seulement.
+- Données de CETTE marque seulement : téléphone **450-999-4999** partout ; NDG **6280 Somerled** (H3X 2B6) — O'Crêpe = 6284, autre marque ; Saint-Léonard **5839 Jean-Talon E** (H1S 1M4) ; Hochelaga **non publié** ; heures **11 h–23 h** tous les jours (16 h–3 h = PPP NDG seulement).
+- Prix : menu maître v3 (livraison ×1,20 ; ramassage ×1,15 ; DUO +2,50 $ breuvage seulement ; TRIO +5 $ ; COMBO +7 $ plats principaux seulement). Mot **« breuvage »**, jamais « boisson ». Photos réelles seulement ; aucun prix dans les visuels ni les publications.
+- Si bloqué : noter le blocage dans le dépôt et continuer.
 
-Line format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
+## Avant de travailler
 
-## Brand rule
+1. `head -40 WORKLOG.md` et les PR ouvertes ; si le même travail est `active`, continuer sa branche.
+2. Lire `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DECISIONS.md`.
+3. Ajouter une ligne `active` en tête de `WORKLOG.md` (format `YYYY-MM-DD | agent | branche → PR | statut | quoi | suite`) ; la mettre à jour avant d'arrêter.
 
-Everything visual or written for TAKATAK follows `BRAND.md` (logo, colours, tagline, services). Electric blue on deep navy; never the old gold "TK" logo; green is for status only.
+## Technique
 
-## Canonical project handoff (all agents)
-
-In addition to the short `WORKLOG.md` rules above, read the following before modifying this repository:
-
-1. `docs/AGENT_HANDOFF.md` — verified branch head, last completed work, live deployment status, next exact action.
-2. `docs/PROJECT_STATUS.md` — what exists versus what has been confirmed functional.
-3. `docs/TASK_QUEUE.md` — ordered incomplete work and GitHub issue links.
-4. `docs/DEPLOYMENT.md` — deployment safety, secrets names and external verification.
-5. `docs/DECISIONS.md` — owner-approved technical and brand decisions.
-
-Never edit `src/routeTree.gen.ts` by hand. Do not disclose production credentials.
-Before declaring a feature deployed, confirm the running version and its server-side functionality.
-Before ending each session, update `docs/AGENT_HANDOFF.md`, then `WORKLOG.md` with
-the actual pushed SHA and any unverified tests or deploy steps. Preserve other agents' changes.
+- Ne jamais éditer `src/routeTree.gen.ts` à la main (généré par `vite build`).
+- Vérifier : `npx vitest run`, `npx tsc --noEmit -p .`, `npx vite build`.
+- Ne jamais écrire d'identifiants de production dans le dépôt.
+- Ne pas réécrire l'historique git publié.

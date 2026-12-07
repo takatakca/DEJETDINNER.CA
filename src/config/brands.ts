@@ -3,7 +3,7 @@
  *
  * The domain a visitor opens picks the brand (`resolveBrandId`). A brand only changes the front of the site:
  * logo, name, colours, the home-page words, its own 10–12 dishes, its kitchen addresses and its store links on the
- * delivery apps. Everything else (menu, order, checkout, gift cards, account) is the shared PPP system.
+ * delivery apps. Everything else (menu, order, checkout, gift cards, account) is the shared Déjeuner Montréal system.
  *
  * Rules (owner's orders):
  * - Every brand is a real restaurant in its kitchen (NDG or Saint-Léonard). Never write "ghost", "virtual" or
@@ -16,9 +16,8 @@
  */
 
 export type BrandId =
-  | "ppp"
-  | "ooeuf"
   | "dejeuner"
+  | "ooeuf"
   | "pipita"
   | "pitalibanais"
   | "mythos"
@@ -153,8 +152,8 @@ export const CLOVER_ONLINE_ORDERING_URL: string | null =
 
 /**
  * Kitchen facts: canonical copy in the project fact sheet (restaurants/fact-sheet.md).
- * Owner, 2026-10-10/11, updated 2026-10-26: NDG 16:00–03:00 and Jean-Talon 11:00–23:00 every day (walk-in food courts); Hochelaga serves
- * every brand, its hours are not approved yet, so they stay null.
+ * Owner (Matt), 2026-12-05: Déjeuner Montréal is open 11:00–23:00 every day at NDG and Saint-Léonard. Hochelaga is not
+ * published (its hours are not approved), so it is never listed.
  */
 export const KITCHENS: Record<KitchenId, Kitchen> = {
   ndg: {
@@ -166,7 +165,7 @@ export const KITCHENS: Record<KitchenId, Kitchen> = {
     city: "Montréal",
     region: "QC",
     postalCode: "H3X 2B6",
-    hours: { opens: "16:00", closes: "03:00" },
+    hours: { opens: "11:00", closes: "23:00" },
   },
   "st-leonard": {
     id: "st-leonard",
@@ -203,70 +202,88 @@ const both = (
     orderLinks: stLeonard,
     ...(google.stLeonard ? { googleCid: google.stLeonard } : {}),
   },
-  // Owner, 2026-10-10: every brand is also served at Hochelaga. No store links recorded there yet.
-  { kitchen: "hochelaga", orderLinks: [] },
 ];
 
 const KITCHENS_FR =
-  "dans nos cuisines de Notre-Dame-de-Grâce (NDG), de Saint-Léonard et d’Hochelaga, à Montréal";
-const KITCHENS_EN =
-  "in our kitchens in Notre-Dame-de-Grâce (NDG), Saint-Léonard and Hochelaga, Montréal";
+  "dans nos cuisines de Notre-Dame-de-Grâce (NDG) et de Saint-Léonard, à Montréal";
+const KITCHENS_EN = "in our kitchens in Notre-Dame-de-Grâce (NDG) and Saint-Léonard, Montréal";
 
 export const BRANDS: Brand[] = [
   {
-    // PPP keeps its own home page; these values feed the shared parts (head, logo, schema, links).
-    id: "ppp",
-    domain: "pppmtl.com",
-    name: "PPP Pizzeria",
-    icon: "pizza",
-    primary: "",
-    accent: "",
-    accent2: "",
-    cuisine: { en: ["Pizza", "Rotisserie chicken", "Poutine"], fr: ["Pizza", "Poulet", "Poutine"] },
-    titleHead: "pizza",
+    // This site's own brand (the clone base keeps its own home page for it); the shared parts read these values.
+    id: "dejeuner",
+    domain: "dejeunermontreal.ca",
+    name: "Déjeuner Montréal",
+    icon: "burger",
+    primary: "#8a5a00",
+    accent: "#ffd166",
+    accent2: "#f4a259",
+    cuisine: { en: ["Snack bar", "Combos", "Poutine"], fr: ["Casse-croûte", "Trios", "Poutine"] },
+    titleHead: "casse-croûte",
     keywords: [
-      "ppp pizzeria",
-      "pppmtl",
-      "pizza ndg",
-      "pizza près de moi",
-      "pizza livraison ndg",
-      "pizza ouvert tard",
-      "pizzeria ndg",
-      "pizza côte-des-neiges",
-      "pizza westmount",
-      "pizza near me",
-      "pizza delivery ndg",
-      "late night pizza montreal",
-      "pain magique fromage",
-      "pizza-ghetti",
-      "fast food pizza ndg",
+      "déjeuner montréal",
+      "trio hamburger",
+      "trio hot-dog",
+      "poutine toute garnie",
+      "poutine italienne",
+      "hot-dog steamé",
+      "trio cheeseburger",
+      "casse-croûte montréal",
+      "fast food ndg",
+      "frites sauce",
+      "poutine ndg",
+      "combo burger frites",
+      "déjeuner ndg",
+      "brunch ndg",
+      "burger combo near me",
     ],
-    seoDish: { fr: "pizza, poulet et poutine", en: "pizza, chicken and poutine" },
-    hook: { en: ["Craving", "PPP?"], fr: ["Envie de", "PPP?"] },
+    seoDish: { fr: "trios burger, hot-dog et poutine", en: "burger, hot dog and poutine combos" },
+    hook: { en: ["Craving a", "combo?"], fr: ["Envie d’un", "bon trio ?"] },
     description: {
-      en: "Chicken, pizza and poutine from our NDG kitchen, pickup or delivery.",
-      fr: "Poulet, pizza et poutine de notre cuisine NDG, cueillette ou livraison.",
+      fr: `Déjeuner Montréal sert les trios du casse-croûte : hamburgers, cheeseburgers, hot-dogs vapeur ou Michigan, frites et poutines garnies, préparés ${KITCHENS_FR}.`,
+      en: `Déjeuner Montréal serves snack-bar combos: hamburgers, cheeseburgers, steamed or Michigan hot dogs, fries and loaded poutines, made ${KITCHENS_EN}.`,
     },
-    about: { en: [], fr: [] },
-    menu: [],
-    heroItems: [],
-    kitchens: [
-      { kitchen: "ndg", orderLinks: [], googleCid: "6093103527698124139" },
+    about: {
+      fr: [
+        "Chaque trio vient avec frites et breuvage : deux hamburgers, un cheeseburger double avec rondelles d’oignon, deux hot-dogs vapeur, Michigan ou suprêmes.",
+        "Côté poutines : hot-dog, italienne, steak ou toute garnie. Les frites se prennent nature, sauce ou Michigan.",
+      ],
+      en: [
+        "Every combo comes with fries and a drink: two hamburgers, a double cheeseburger with onion rings, two steamed, Michigan or supreme hot dogs.",
+        "For poutine: hot dog, Italian, steak or all-dressed. Fries come plain, with gravy or Michigan style.",
+      ],
+    },
+    menu: [
       {
-        kitchen: "st-leonard",
-        orderLinks: [
-          {
-            platform: "ubereats",
-            uuid: "627d09f0-8fb4-57f2-8ec1-6a71984ad267",
-            slug: "ppp-pizzeria-hochelaga",
-            live: true,
-          },
+        title: { fr: "Trios", en: "Combos" },
+        items: [
+          "ZR4DKS7XCBB06",
+          "V04ZTAZFAJHER",
+          "HAB6C0ZVQCY2E",
+          "E98EWT00ES3FP",
+          "XYC8N674P8Q2M",
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
+      {
+        title: { fr: "Frites et poutines", en: "Fries and poutines" },
+        items: [
+          "N27C2RAXVV4Y8",
+          "48BQ2M1BCYXWP",
+          "A5D88EY1G2B1P",
+          "GHMMXTN9XTCEW",
+          "V8SW1SPAEYF5P",
+          "AA5T55NBBQSCM",
+          "JJRB835A5C4V2",
+        ],
+      },
     ],
-    phone: null,
-    email: null,
+    heroItems: ["V04ZTAZFAJHER", "JJRB835A5C4V2", "E98EWT00ES3FP"],
+    kitchens: [
+      { kitchen: "ndg", orderLinks: [] },
+      { kitchen: "st-leonard", orderLinks: [] },
+    ],
+    phone: { display: "450-999-4999", e164: "+14509994999" },
+    email: "ooeufdejeuner@gmail.com",
   },
   {
     id: "ooeuf",
@@ -469,78 +486,6 @@ export const BRANDS: Brand[] = [
     email: null,
   },
   {
-    id: "dejeuner",
-    domain: "dejeuner.ooeuf.ca",
-    name: "Déjeuner Montréal",
-    icon: "burger",
-    primary: "#8a5a00",
-    accent: "#ffd166",
-    accent2: "#f4a259",
-    cuisine: { en: ["Snack bar", "Combos", "Poutine"], fr: ["Casse-croûte", "Trios", "Poutine"] },
-    titleHead: "casse-croûte",
-    keywords: [
-      "déjeuner montréal",
-      "trio hamburger",
-      "trio hot-dog",
-      "poutine toute garnie",
-      "poutine italienne",
-      "hot-dog steamé",
-      "trio cheeseburger",
-      "casse-croûte montréal",
-      "fast food ndg",
-      "frites sauce",
-      "poutine ndg",
-      "combo burger frites",
-      "déjeuner ndg",
-      "brunch ndg",
-      "burger combo near me",
-    ],
-    seoDish: { fr: "trios burger, hot-dog et poutine", en: "burger, hot dog and poutine combos" },
-    hook: { en: ["Craving a", "combo?"], fr: ["Envie d’un", "bon trio ?"] },
-    description: {
-      fr: `Déjeuner Montréal sert les trios du casse-croûte : hamburgers, cheeseburgers, hot-dogs vapeur ou Michigan, frites et poutines garnies, préparés ${KITCHENS_FR}.`,
-      en: `Déjeuner Montréal serves snack-bar combos: hamburgers, cheeseburgers, steamed or Michigan hot dogs, fries and loaded poutines, made ${KITCHENS_EN}.`,
-    },
-    about: {
-      fr: [
-        "Chaque trio vient avec frites et breuvage : deux hamburgers, un cheeseburger double avec rondelles d’oignon, deux hot-dogs vapeur, Michigan ou suprêmes.",
-        "Côté poutines : hot-dog, italienne, steak ou toute garnie. Les frites se prennent nature, sauce ou Michigan.",
-      ],
-      en: [
-        "Every combo comes with fries and a drink: two hamburgers, a double cheeseburger with onion rings, two steamed, Michigan or supreme hot dogs.",
-        "For poutine: hot dog, Italian, steak or all-dressed. Fries come plain, with gravy or Michigan style.",
-      ],
-    },
-    menu: [
-      {
-        title: { fr: "Trios", en: "Combos" },
-        items: [
-          "ZR4DKS7XCBB06",
-          "V04ZTAZFAJHER",
-          "HAB6C0ZVQCY2E",
-          "E98EWT00ES3FP",
-          "XYC8N674P8Q2M",
-        ],
-      },
-      {
-        title: { fr: "Frites et poutines", en: "Fries and poutines" },
-        items: [
-          "N27C2RAXVV4Y8",
-          "48BQ2M1BCYXWP",
-          "A5D88EY1G2B1P",
-          "GHMMXTN9XTCEW",
-          "V8SW1SPAEYF5P",
-          "AA5T55NBBQSCM",
-          "JJRB835A5C4V2",
-        ],
-      },
-    ],
-    heroItems: ["V04ZTAZFAJHER", "JJRB835A5C4V2", "E98EWT00ES3FP"],
-    kitchens: both([], []),
-    phone: null,
-    email: null,
-  },
-  {
     id: "pipita",
     domain: "pipita.ca",
     name: "Pi Pita",
@@ -667,7 +612,7 @@ export const BRANDS: Brand[] = [
     },
     about: {
       fr: [
-        "Pour la famille : quatre assiettes libanaises ou quatre pitas au choix, avec frites et boissons. Pour deux : deux pitas avec deux mini poutines, ou deux assiettes avec deux breuvages.",
+        "Pour la famille : quatre assiettes libanaises ou quatre pitas au choix, avec frites et breuvages. Pour deux : deux pitas avec deux mini poutines, ou deux assiettes avec deux breuvages.",
         "Le shish taouk et le shawarma se prennent aussi en sous-marin, en poutine ou sur une pizza.",
       ],
       en: [
@@ -849,7 +794,7 @@ export const BRANDS: Brand[] = [
     about: {
       fr: [
         "Salade au poulet, au steak, au gyros, César ou maison : de quoi manger frais, au dîner comme au souper. Le duo de salades protéinées se partage à deux.",
-        "Côté végétarien : le sous-marin végétarien et les tacos aux haricots noirs. Pour boire : de l’eau ou une boisson froide.",
+        "Côté végétarien : le sous-marin végétarien et les tacos aux haricots noirs. Pour boire : de l’eau ou un breuvage froid.",
       ],
       en: [
         "Chicken, steak, gyros, Caesar or house salad: fresh food for lunch or dinner. The two protein salads deal is made to share.",
@@ -869,7 +814,7 @@ export const BRANDS: Brand[] = [
         ],
       },
       {
-        title: { fr: "Végétarien et boissons", en: "Vegetarian and drinks" },
+        title: { fr: "Végétarien et breuvages", en: "Vegetarian and drinks" },
         items: ["Z2T5680QW33EA", "9VT50FXQ4RFA6", "5187NBRCYT454", "NPJQXA39K0QNA"],
       },
       {
@@ -1012,13 +957,13 @@ export const BRANDS: Brand[] = [
     seoDish: { fr: "desserts glacés, gaufres et slush", en: "icy desserts, waffles and slush" },
     hook: { en: ["Craving", "dessert?"], fr: ["Envie d’un", "dessert ?"] },
     description: {
-      fr: `Bin Molle & Bin Dure, c’est le comptoir à desserts glacés du quartier : slush, gaufres, crêpes, cheesecakes Oreo et aux brisures de chocolat, et boissons gazeuses bien froides, préparés ${KITCHENS_FR}.`,
+      fr: `Bin Molle & Bin Dure, c’est le comptoir à desserts glacés du quartier : slush, gaufres, crêpes, cheesecakes Oreo et aux brisures de chocolat, et breuvages gazeux bien froides, préparés ${KITCHENS_FR}.`,
       en: `Bin Molle & Bin Dure is the neighbourhood icy dessert counter: slush, waffles, crêpes, Oreo and chocolate chip cheesecakes, and ice-cold soft drinks, made ${KITCHENS_EN}.`,
     },
     about: {
       fr: [
         "Une slush bleue ou rouge, du petit au grand format, une gaufre ou une crêpe avec le coulis de votre choix : le dessert parfait après le souper.",
-        "Pour fêter : cheesecake Oreo ou aux brisures de chocolat, à la pointe ou en gâteau complet. Et un root beer, un cream soda ou une boisson gazeuse bien froide.",
+        "Pour fêter : cheesecake Oreo ou aux brisures de chocolat, à la pointe ou en gâteau complet. Et un root beer, un cream soda ou un breuvage gazeux bien froide.",
       ],
       en: [
         "A blue or red slush, small to large, a waffle or a crêpe with the sauce you choose: the perfect dessert after dinner.",
@@ -1037,7 +982,7 @@ export const BRANDS: Brand[] = [
         ],
       },
       {
-        title: { fr: "Boissons froides", en: "Cold drinks" },
+        title: { fr: "Breuvages froids", en: "Cold drinks" },
         items: [
           "BMVW3SX774K7G",
           "E2D6NW8BY4ZNR",
@@ -1109,7 +1054,7 @@ export const BRANDS: Brand[] = [
     about: {
       fr: [
         "Chaque crêpe et chaque gaufre vient avec un choix de coulis. Ajoutez des garnitures sucrées pour une collation ou un dessert à partager.",
-        "Pour finir le repas : gâteau Nutella, Ferrero Rocher ou Oréo, cheesecake Oreo, une slush bien glacée ou une boisson gazeuse.",
+        "Pour finir le repas : gâteau Nutella, Ferrero Rocher ou Oréo, cheesecake Oreo, une slush bien glacée ou un breuvage gazeux.",
       ],
       en: [
         "Every crêpe and every waffle comes with a choice of sauce. Add sweet toppings for a snack or a dessert to share.",
@@ -1495,7 +1440,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -1577,7 +1521,6 @@ export const BRANDS: Brand[] = [
           },
         ],
       },
-      { kitchen: "hochelaga", orderLinks: [] },
     ],
     phone: null,
     email: null,
@@ -1620,7 +1563,7 @@ export const BRANDS: Brand[] = [
     about: {
       fr: [
         "Ailes ou croquettes, au choix : 6, 10, 15 ou 25 morceaux, avec frites, sauces et Pepsi. Une aile de plus ? Elle se commande à l’unité.",
-        "Les trios : cheeseburger ou burger poulet avec 6 ailes et une boisson gazeuse. À côté : frites maison, poutine classique et salade de chou.",
+        "Les trios : cheeseburger ou burger poulet avec 6 ailes et un breuvage gazeux. À côté : frites maison, poutine classique et salade de chou.",
       ],
       en: [
         "Wings or nuggets, your choice: 6, 10, 15 or 25 pieces, with fries, sauces and Pepsi. One more wing? Order it by the piece.",
@@ -1841,7 +1784,7 @@ export const BRANDS: Brand[] = [
   },
 ];
 
-export const DEFAULT_BRAND_ID: BrandId = "ppp";
+export const DEFAULT_BRAND_ID: BrandId = "dejeuner";
 
 const byId = new Map(BRANDS.map((b) => [b.id, b]));
 
@@ -1852,7 +1795,7 @@ export function getBrand(id: BrandId): Brand {
 /**
  * Host → brand. Accepts the brand host itself, `www.` and `preview.` in front of it, Coolify / sslip preview hosts
  * (`ooeuf-ca.31-220-96-134.sslip.io`: first label = the host with dashes) and local hosts (`ooeuf.localhost`,
- * `ooeuf-ca.localhost`). Anything else is PPP.
+ * `ooeuf-ca.localhost`). Anything else is Déjeuner Montréal.
  */
 export function resolveBrandId(rawHost: string | null | undefined): BrandId {
   const host = (rawHost ?? "").trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
@@ -1933,7 +1876,7 @@ export function uuidToBase64Url(uuid: string): string {
  * NDG is never shown or linked, owner's order).
  */
 export function listKitchens(site: Brand): KitchenId[] {
-  return site.id === "popoulet" ? ["st-leonard", "hochelaga"] : ["ndg", "st-leonard", "hochelaga"];
+  return site.id === "popoulet" ? ["st-leonard"] : ["ndg", "st-leonard"];
 }
 
 /** The kitchen a site shows first: its own brand's first kitchen, if listed. */

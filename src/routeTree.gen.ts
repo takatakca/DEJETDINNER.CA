@@ -12,13 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
-import { Route as AroundTheWebRouteImport } from './routes/around-the-web'
-import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as FranchiseRouteImport } from './routes/franchise'
 import { Route as GiftCardsRouteImport } from './routes/gift-cards'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as HelpRouteImport } from './routes/help'
@@ -56,16 +53,11 @@ import { Route as AuthBmoCallbackRouteImport } from './routes/auth.bmo.callback'
 import { Route as AuthBmoConnectRouteImport } from './routes/auth.bmo.connect'
 import { Route as AuthTakatakCallbackRouteImport } from './routes/auth.takatak.callback'
 import { Route as AuthTakatakStartRouteImport } from './routes/auth.takatak.start'
-import { Route as ApiMobileV1CatalogRouteImport } from './routes/api/mobile/v1/catalog'
 import { Route as ApiPublicWebhooksBmoRouteImport } from './routes/api/public/webhooks/bmo'
 import { Route as ApiPublicWebhooksCloverRouteImport } from './routes/api/public/webhooks/clover'
 import { Route as ApiPublicWebhooksDoordashRouteImport } from './routes/api/public/webhooks/doordash'
 import { Route as ApiPublicWebhooksProviderRouteImport } from './routes/api/public/webhooks/provider'
 import { Route as ApiPublicWebhooksUberRouteImport } from './routes/api/public/webhooks/uber'
-import { Route as ApiMobileV1OrdersCancelRouteImport } from './routes/api/mobile/v1/orders/cancel'
-import { Route as ApiMobileV1OrdersCheckRouteImport } from './routes/api/mobile/v1/orders/check'
-import { Route as ApiMobileV1OrdersPlaceRouteImport } from './routes/api/mobile/v1/orders/place'
-import { Route as ApiMobileV1OrdersStatusRouteImport } from './routes/api/mobile/v1/orders/status'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -80,16 +72,6 @@ const AboutRoute = AboutRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AroundTheWebRoute = AroundTheWebRouteImport.update({
-  id: '/around-the-web',
-  path: '/around-the-web',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CareersRoute = CareersRouteImport.update({
-  id: '/careers',
-  path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -110,11 +92,6 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FranchiseRoute = FranchiseRouteImport.update({
-  id: '/franchise',
-  path: '/franchise',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftCardsRoute = GiftCardsRouteImport.update({
@@ -302,11 +279,6 @@ const AuthTakatakStartRoute = AuthTakatakStartRouteImport.update({
   path: '/auth/takatak/start',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMobileV1CatalogRoute = ApiMobileV1CatalogRouteImport.update({
-  id: '/api/mobile/v1/catalog',
-  path: '/api/mobile/v1/catalog',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicWebhooksBmoRoute = ApiPublicWebhooksBmoRouteImport.update({
   id: '/api/public/webhooks/bmo',
   path: '/api/public/webhooks/bmo',
@@ -334,38 +306,15 @@ const ApiPublicWebhooksUberRoute = ApiPublicWebhooksUberRouteImport.update({
   path: '/api/public/webhooks/uber',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMobileV1OrdersCancelRoute = ApiMobileV1OrdersCancelRouteImport.update({
-  id: '/api/mobile/v1/orders/cancel',
-  path: '/api/mobile/v1/orders/cancel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiMobileV1OrdersCheckRoute = ApiMobileV1OrdersCheckRouteImport.update({
-  id: '/api/mobile/v1/orders/check',
-  path: '/api/mobile/v1/orders/check',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiMobileV1OrdersPlaceRoute = ApiMobileV1OrdersPlaceRouteImport.update({
-  id: '/api/mobile/v1/orders/place',
-  path: '/api/mobile/v1/orders/place',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiMobileV1OrdersStatusRoute = ApiMobileV1OrdersStatusRouteImport.update({
-  id: '/api/mobile/v1/orders/status',
-  path: '/api/mobile/v1/orders/status',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
-  '/around-the-web': typeof AroundTheWebRoute
-  '/careers': typeof CareersRoute
   '/checkout': typeof CheckoutRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/franchise': typeof FranchiseRoute
   '/gift-cards': typeof GiftCardsRoute
   '/healthz': typeof HealthzRoute
   '/help': typeof HelpRoute
@@ -403,28 +352,20 @@ export interface FileRoutesByFullPath {
   '/auth/bmo/connect': typeof AuthBmoConnectRoute
   '/auth/takatak/callback': typeof AuthTakatakCallbackRoute
   '/auth/takatak/start': typeof AuthTakatakStartRoute
-  '/api/mobile/v1/catalog': typeof ApiMobileV1CatalogRoute
   '/api/public/webhooks/bmo': typeof ApiPublicWebhooksBmoRoute
   '/api/public/webhooks/clover': typeof ApiPublicWebhooksCloverRoute
   '/api/public/webhooks/doordash': typeof ApiPublicWebhooksDoordashRoute
   '/api/public/webhooks/provider': typeof ApiPublicWebhooksProviderRoute
   '/api/public/webhooks/uber': typeof ApiPublicWebhooksUberRoute
-  '/api/mobile/v1/orders/cancel': typeof ApiMobileV1OrdersCancelRoute
-  '/api/mobile/v1/orders/check': typeof ApiMobileV1OrdersCheckRoute
-  '/api/mobile/v1/orders/place': typeof ApiMobileV1OrdersPlaceRoute
-  '/api/mobile/v1/orders/status': typeof ApiMobileV1OrdersStatusRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
-  '/around-the-web': typeof AroundTheWebRoute
-  '/careers': typeof CareersRoute
   '/checkout': typeof CheckoutRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/franchise': typeof FranchiseRoute
   '/gift-cards': typeof GiftCardsRoute
   '/healthz': typeof HealthzRoute
   '/help': typeof HelpRoute
@@ -460,29 +401,21 @@ export interface FileRoutesByTo {
   '/auth/bmo/connect': typeof AuthBmoConnectRoute
   '/auth/takatak/callback': typeof AuthTakatakCallbackRoute
   '/auth/takatak/start': typeof AuthTakatakStartRoute
-  '/api/mobile/v1/catalog': typeof ApiMobileV1CatalogRoute
   '/api/public/webhooks/bmo': typeof ApiPublicWebhooksBmoRoute
   '/api/public/webhooks/clover': typeof ApiPublicWebhooksCloverRoute
   '/api/public/webhooks/doordash': typeof ApiPublicWebhooksDoordashRoute
   '/api/public/webhooks/provider': typeof ApiPublicWebhooksProviderRoute
   '/api/public/webhooks/uber': typeof ApiPublicWebhooksUberRoute
-  '/api/mobile/v1/orders/cancel': typeof ApiMobileV1OrdersCancelRoute
-  '/api/mobile/v1/orders/check': typeof ApiMobileV1OrdersCheckRoute
-  '/api/mobile/v1/orders/place': typeof ApiMobileV1OrdersPlaceRoute
-  '/api/mobile/v1/orders/status': typeof ApiMobileV1OrdersStatusRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/account': typeof AccountRoute
-  '/around-the-web': typeof AroundTheWebRoute
-  '/careers': typeof CareersRoute
   '/checkout': typeof CheckoutRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/franchise': typeof FranchiseRoute
   '/gift-cards': typeof GiftCardsRoute
   '/healthz': typeof HealthzRoute
   '/help': typeof HelpRoute
@@ -520,16 +453,11 @@ export interface FileRoutesById {
   '/auth/bmo/connect': typeof AuthBmoConnectRoute
   '/auth/takatak/callback': typeof AuthTakatakCallbackRoute
   '/auth/takatak/start': typeof AuthTakatakStartRoute
-  '/api/mobile/v1/catalog': typeof ApiMobileV1CatalogRoute
   '/api/public/webhooks/bmo': typeof ApiPublicWebhooksBmoRoute
   '/api/public/webhooks/clover': typeof ApiPublicWebhooksCloverRoute
   '/api/public/webhooks/doordash': typeof ApiPublicWebhooksDoordashRoute
   '/api/public/webhooks/provider': typeof ApiPublicWebhooksProviderRoute
   '/api/public/webhooks/uber': typeof ApiPublicWebhooksUberRoute
-  '/api/mobile/v1/orders/cancel': typeof ApiMobileV1OrdersCancelRoute
-  '/api/mobile/v1/orders/check': typeof ApiMobileV1OrdersCheckRoute
-  '/api/mobile/v1/orders/place': typeof ApiMobileV1OrdersPlaceRoute
-  '/api/mobile/v1/orders/status': typeof ApiMobileV1OrdersStatusRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -537,13 +465,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/account'
-    | '/around-the-web'
-    | '/careers'
     | '/checkout'
     | '/connect'
     | '/contact'
     | '/faq'
-    | '/franchise'
     | '/gift-cards'
     | '/healthz'
     | '/help'
@@ -581,28 +506,20 @@ export interface FileRouteTypes {
     | '/auth/bmo/connect'
     | '/auth/takatak/callback'
     | '/auth/takatak/start'
-    | '/api/mobile/v1/catalog'
     | '/api/public/webhooks/bmo'
     | '/api/public/webhooks/clover'
     | '/api/public/webhooks/doordash'
     | '/api/public/webhooks/provider'
     | '/api/public/webhooks/uber'
-    | '/api/mobile/v1/orders/cancel'
-    | '/api/mobile/v1/orders/check'
-    | '/api/mobile/v1/orders/place'
-    | '/api/mobile/v1/orders/status'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/account'
-    | '/around-the-web'
-    | '/careers'
     | '/checkout'
     | '/connect'
     | '/contact'
     | '/faq'
-    | '/franchise'
     | '/gift-cards'
     | '/healthz'
     | '/help'
@@ -638,28 +555,20 @@ export interface FileRouteTypes {
     | '/auth/bmo/connect'
     | '/auth/takatak/callback'
     | '/auth/takatak/start'
-    | '/api/mobile/v1/catalog'
     | '/api/public/webhooks/bmo'
     | '/api/public/webhooks/clover'
     | '/api/public/webhooks/doordash'
     | '/api/public/webhooks/provider'
     | '/api/public/webhooks/uber'
-    | '/api/mobile/v1/orders/cancel'
-    | '/api/mobile/v1/orders/check'
-    | '/api/mobile/v1/orders/place'
-    | '/api/mobile/v1/orders/status'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/account'
-    | '/around-the-web'
-    | '/careers'
     | '/checkout'
     | '/connect'
     | '/contact'
     | '/faq'
-    | '/franchise'
     | '/gift-cards'
     | '/healthz'
     | '/help'
@@ -697,29 +606,21 @@ export interface FileRouteTypes {
     | '/auth/bmo/connect'
     | '/auth/takatak/callback'
     | '/auth/takatak/start'
-    | '/api/mobile/v1/catalog'
     | '/api/public/webhooks/bmo'
     | '/api/public/webhooks/clover'
     | '/api/public/webhooks/doordash'
     | '/api/public/webhooks/provider'
     | '/api/public/webhooks/uber'
-    | '/api/mobile/v1/orders/cancel'
-    | '/api/mobile/v1/orders/check'
-    | '/api/mobile/v1/orders/place'
-    | '/api/mobile/v1/orders/status'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
-  AroundTheWebRoute: typeof AroundTheWebRoute
-  CareersRoute: typeof CareersRoute
   CheckoutRoute: typeof CheckoutRoute
   ConnectRoute: typeof ConnectRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
-  FranchiseRoute: typeof FranchiseRoute
   GiftCardsRoute: typeof GiftCardsRoute
   HealthzRoute: typeof HealthzRoute
   HelpRoute: typeof HelpRoute
@@ -753,16 +654,11 @@ export interface RootRouteChildren {
   AuthBmoConnectRoute: typeof AuthBmoConnectRoute
   AuthTakatakCallbackRoute: typeof AuthTakatakCallbackRoute
   AuthTakatakStartRoute: typeof AuthTakatakStartRoute
-  ApiMobileV1CatalogRoute: typeof ApiMobileV1CatalogRoute
   ApiPublicWebhooksBmoRoute: typeof ApiPublicWebhooksBmoRoute
   ApiPublicWebhooksCloverRoute: typeof ApiPublicWebhooksCloverRoute
   ApiPublicWebhooksDoordashRoute: typeof ApiPublicWebhooksDoordashRoute
   ApiPublicWebhooksProviderRoute: typeof ApiPublicWebhooksProviderRoute
   ApiPublicWebhooksUberRoute: typeof ApiPublicWebhooksUberRoute
-  ApiMobileV1OrdersCancelRoute: typeof ApiMobileV1OrdersCancelRoute
-  ApiMobileV1OrdersCheckRoute: typeof ApiMobileV1OrdersCheckRoute
-  ApiMobileV1OrdersPlaceRoute: typeof ApiMobileV1OrdersPlaceRoute
-  ApiMobileV1OrdersStatusRoute: typeof ApiMobileV1OrdersStatusRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -786,20 +682,6 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/around-the-web': {
-      id: '/around-the-web'
-      path: '/around-the-web'
-      fullPath: '/around-the-web'
-      preLoaderRoute: typeof AroundTheWebRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/careers': {
-      id: '/careers'
-      path: '/careers'
-      fullPath: '/careers'
-      preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -828,13 +710,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/franchise': {
-      id: '/franchise'
-      path: '/franchise'
-      fullPath: '/franchise'
-      preLoaderRoute: typeof FranchiseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gift-cards': {
@@ -1096,13 +971,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthTakatakStartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mobile/v1/catalog': {
-      id: '/api/mobile/v1/catalog'
-      path: '/api/mobile/v1/catalog'
-      fullPath: '/api/mobile/v1/catalog'
-      preLoaderRoute: typeof ApiMobileV1CatalogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/webhooks/bmo': {
       id: '/api/public/webhooks/bmo'
       path: '/api/public/webhooks/bmo'
@@ -1138,34 +1006,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksUberRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mobile/v1/orders/cancel': {
-      id: '/api/mobile/v1/orders/cancel'
-      path: '/api/mobile/v1/orders/cancel'
-      fullPath: '/api/mobile/v1/orders/cancel'
-      preLoaderRoute: typeof ApiMobileV1OrdersCancelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/mobile/v1/orders/check': {
-      id: '/api/mobile/v1/orders/check'
-      path: '/api/mobile/v1/orders/check'
-      fullPath: '/api/mobile/v1/orders/check'
-      preLoaderRoute: typeof ApiMobileV1OrdersCheckRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/mobile/v1/orders/place': {
-      id: '/api/mobile/v1/orders/place'
-      path: '/api/mobile/v1/orders/place'
-      fullPath: '/api/mobile/v1/orders/place'
-      preLoaderRoute: typeof ApiMobileV1OrdersPlaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/mobile/v1/orders/status': {
-      id: '/api/mobile/v1/orders/status'
-      path: '/api/mobile/v1/orders/status'
-      fullPath: '/api/mobile/v1/orders/status'
-      preLoaderRoute: typeof ApiMobileV1OrdersStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -1199,13 +1039,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountRoute: AccountRoute,
-  AroundTheWebRoute: AroundTheWebRoute,
-  CareersRoute: CareersRoute,
   CheckoutRoute: CheckoutRoute,
   ConnectRoute: ConnectRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
-  FranchiseRoute: FranchiseRoute,
   GiftCardsRoute: GiftCardsRoute,
   HealthzRoute: HealthzRoute,
   HelpRoute: HelpRoute,
@@ -1239,16 +1076,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthBmoConnectRoute: AuthBmoConnectRoute,
   AuthTakatakCallbackRoute: AuthTakatakCallbackRoute,
   AuthTakatakStartRoute: AuthTakatakStartRoute,
-  ApiMobileV1CatalogRoute: ApiMobileV1CatalogRoute,
   ApiPublicWebhooksBmoRoute: ApiPublicWebhooksBmoRoute,
   ApiPublicWebhooksCloverRoute: ApiPublicWebhooksCloverRoute,
   ApiPublicWebhooksDoordashRoute: ApiPublicWebhooksDoordashRoute,
   ApiPublicWebhooksProviderRoute: ApiPublicWebhooksProviderRoute,
   ApiPublicWebhooksUberRoute: ApiPublicWebhooksUberRoute,
-  ApiMobileV1OrdersCancelRoute: ApiMobileV1OrdersCancelRoute,
-  ApiMobileV1OrdersCheckRoute: ApiMobileV1OrdersCheckRoute,
-  ApiMobileV1OrdersPlaceRoute: ApiMobileV1OrdersPlaceRoute,
-  ApiMobileV1OrdersStatusRoute: ApiMobileV1OrdersStatusRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

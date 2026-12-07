@@ -11,7 +11,9 @@ import {
   type OrderMode,
 } from "@/data/menu";
 import { searchMenu, type SearchResults } from "@/lib/search";
-import { featuredItemIds, mostOrderedItemIds } from "@/data/collections.generated";
+import { featuredItemIds } from "@/data/collections.generated";
+import { cloverItemMap } from "@/config/clover-item-map";
+import { BRANDS, DEFAULT_BRAND_ID } from "@/config/brands";
 import type { ModifierGroup } from "@/data/catalog-types";
 
 export interface MenuCollection {
@@ -51,9 +53,22 @@ export interface MenuRepository {
   findMenuItems(input: FindMenuItemsInput): MenuItem[];
 }
 
+const ownBrand = BRANDS.find((b) => b.id === DEFAULT_BRAND_ID);
+const siteByClover = new Map(cloverItemMap.map((m) => [m.clover, m.site]));
+/** Site item ids of this restaurant's own dishes (the home brand's rails); sister-brand dishes stay orderable by id. */
+const ownPopularIds: string[] = [
+  ...new Set(
+    [...(ownBrand?.heroItems ?? []), ...(ownBrand?.menu.flatMap((r) => r.items) ?? [])]
+      .map((c) => siteByClover.get(c))
+      .filter((x): x is string => Boolean(x)),
+  ),
+];
+const ownSiteIds: ReadonlySet<string> = new Set(ownPopularIds);
+
 function availableItems(locationId: string | null) {
   return staticItems.filter(
-    (i) => i.isAvailable && (!locationId || i.locationIds.includes(locationId)),
+    (i) =>
+      i.isAvailable && ownSiteIds.has(i.id) && (!locationId || i.locationIds.includes(locationId)),
   );
 }
 
@@ -95,7 +110,7 @@ export const staticMenuRepository: MenuRepository = {
       id: "most-ordered",
       labelEn: "Most ordered",
       labelFr: "Les plus commandés",
-      itemIds: mostOrderedItemIds,
+      itemIds: ownPopularIds,
     },
     ...(featuredItemIds.length > 0
       ? [
@@ -110,7 +125,7 @@ export const staticMenuRepository: MenuRepository = {
   ],
   getPopularItems: (locationId, limit = 8) => {
     const available = availableItems(locationId);
-    return mostOrderedItemIds
+    return ownPopularIds
       .map((id) => available.find((i) => i.id === id))
       .filter((i): i is MenuItem => Boolean(i))
       .slice(0, limit);

@@ -11,16 +11,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/support/")({
   head: () => ({
     meta: [
-      { title: "Support | PPP Pizzeria Montréal" },
+      { title: "Support | Déjeuner Montréal" },
       {
         name: "description",
         content:
-          "Get help with a PPP order — routed to the right place whether you ordered directly, by phone, or through Uber Eats, DoorDash or SkipTheDishes.",
+          "Get help with a Déjeuner Montréal order — routed to the right place whether you ordered directly, by phone, or through Uber Eats, DoorDash or SkipTheDishes.",
       },
-      { property: "og:title", content: "PPP Support" },
+      { property: "og:title", content: "Déjeuner Montréal Support" },
       {
         property: "og:description",
-        content: "Order help, routed intelligently — PPP Direct, phone or marketplace orders.",
+        content:
+          "Order help, routed intelligently — Déjeuner Montréal Direct, phone or marketplace orders.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,7 +43,7 @@ function SupportIndexPage() {
         <div className="mx-auto max-w-[80rem] px-3 py-10 sm:px-6 sm:py-16">
           <p className="flex items-center gap-1.5 font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
             <LifeBuoy className="h-3.5 w-3.5" />
-            {t("PPP support", "Support PPP")}
+            {t("Déjeuner Montréal support", "Support Déjeuner Montréal")}
           </p>
           <h1 className="mt-2 max-w-2xl font-display text-4xl uppercase leading-[0.9] sm:text-7xl">
             {t("How can we", "Comment pouvons-nous")}
@@ -51,8 +52,8 @@ function SupportIndexPage() {
           </h1>
           <p className="mt-3 max-w-lg text-sm text-muted-foreground">
             {t(
-              "Tell us where you ordered and what happened. We'll route you to PPP directly or straight to the marketplace that owns your order — never a guess.",
-              "Dites-nous où vous avez commandé et ce qui s'est passé. Nous vous dirigerons vers PPP directement ou vers la plateforme responsable de votre commande — jamais une supposition.",
+              "Tell us where you ordered and what happened. We'll route you to Déjeuner Montréal directly or straight to the marketplace that owns your order — never a guess.",
+              "Dites-nous où vous avez commandé et ce qui s'est passé. Nous vous dirigerons vers Déjeuner Montréal directement ou vers la plateforme responsable de votre commande — jamais une supposition.",
             )}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -78,7 +79,7 @@ function SupportIndexPage() {
                 className="press-tap inline-flex items-center gap-2 border border-border px-5 py-3 font-display text-sm uppercase tracking-widest hover:border-primary focus-ppp"
               >
                 <Phone className="h-4 w-4" />
-                {t("Call PPP", "Appeler PPP")}
+                {t("Call Déjeuner Montréal", "Appeler Déjeuner Montréal")}
               </a>
             )}
           </div>
@@ -104,12 +105,12 @@ function SupportIndexPage() {
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div className="border border-border bg-background p-4">
               <p className="font-display text-sm uppercase leading-tight">
-                {t("PPP handles", "PPP s'occupe de")}
+                {t("Déjeuner Montréal handles", "Déjeuner Montréal s'occupe de")}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {t(
-                  "PPP Direct orders, phone orders, restaurant/food questions, rewards, gift cards and location questions.",
-                  "Commandes PPP Direct, commandes par téléphone, questions sur le restaurant ou la nourriture, récompenses, cartes-cadeaux et emplacements.",
+                  "Déjeuner Montréal Direct orders, phone orders, restaurant/food questions, rewards, gift cards and location questions.",
+                  "Commandes Déjeuner Montréal Direct, commandes par téléphone, questions sur le restaurant ou la nourriture, récompenses, cartes-cadeaux et emplacements.",
                 )}
               </p>
             </div>

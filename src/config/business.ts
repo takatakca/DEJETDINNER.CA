@@ -1,5 +1,5 @@
 /**
- * Canonical customer-facing business record for this PPP website.
+ * Canonical customer-facing business record for the Déjeuner Montréal website.
  *
  * Single source of truth: no component may hardcode the address, phone,
  * Google identity or social URLs. Values marked `null` are NOT confirmed and
@@ -32,11 +32,13 @@ export interface HoursConfig {
 
 const e164 = "+14509994999";
 
+const NDG_QUERY = "Déjeuner Montréal, 6280 Av. Somerled, Montréal, QC H3X 2B6";
+
 export const pppBusiness = {
-  brandName: "PPP Pizzeria Montreal",
+  brandName: "Déjeuner Montréal",
   locationName: "Notre Dame de Grace",
   shortLocationName: "NDG",
-  displayName: "PPP Pizzeria Montreal (Notre Dame de Grace)",
+  displayName: "Déjeuner Montréal (Notre-Dame-de-Grâce)",
   neighbourhood: "Notre-Dame-de-Grâce",
 
   address: {
@@ -51,7 +53,7 @@ export const pppBusiness = {
   },
 
   phone: {
-    display: "(450) 999-4999",
+    display: "450-999-4999",
     e164,
     href: `tel:${e164}`,
   },
@@ -59,65 +61,56 @@ export const pppBusiness = {
   /** Dedicated AI ordering line — null until provisioned. */
   aiOrderPhone: null as { display: string; e164: string; href: string } | null,
 
-  website: "https://pppmtl.com/",
+  website: "https://dejeunermontreal.ca/",
 
+  /**
+   * No Google Business Profile of Déjeuner Montréal is recorded yet: every Google id and link stays null (never the
+   * profile of another restaurant). Directions and the embedded map are built from the address only.
+   */
   google: {
-    fid: "0x4cc917b87ac80faf:0x548f0d6034204d6b",
-    ludocid: "6093103527698124139",
-    /** Canonical Google entity for this restaurant. */
-    listingUrl: "https://www.google.com/maps?cid=6093103527698124139",
-    reviewsUrl: "https://www.google.com/maps?cid=6093103527698124139",
+    fid: null as string | null,
+    ludocid: null as string | null,
+    listingUrl: null as string | null,
+    reviewsUrl: null as string | null,
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=" +
-      encodeURIComponent("PPP Pizzeria Montreal, 6280 Av. Somerled, Montréal, QC H3X 2B6"),
-    embedUrl:
-      "https://www.google.com/maps?q=" +
-      encodeURIComponent("PPP Pizzeria Montreal, 6280 Av. Somerled, Montréal, QC H3X 2B6") +
-      "&output=embed",
+      "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(NDG_QUERY),
+    embedUrl: "https://www.google.com/maps?q=" + encodeURIComponent(NDG_QUERY) + "&output=embed",
   },
 
-  /** Owner-supplied listing snapshot. Sync from Google Business Profile later. */
+  /** No rating, review count or price range is shown until a verified Google listing exists. */
   googleProfile: {
-    rating: 4.0,
-    reviewCount: 21,
-    priceRange: "$10–20",
-    lastSyncedAt: "2026-08-09",
-  } satisfies GoogleProfileSnapshot,
+    rating: null,
+    reviewCount: null,
+    priceRange: null,
+    lastSyncedAt: null,
+  } as GoogleProfileSnapshot,
 
   hours: {
     weekly: null,
     specialHours: null,
     holidayHours: null,
     temporaryClosure: null,
-    currentStatusNote: "Closed · Opens 4 p.m.",
+    currentStatusNote: null as string | null,
   } satisfies HoursConfig,
 
-  /** Confirmed by the Google listing. */
   serviceOptions: [
     { id: "pickup", en: "Pickup", fr: "Cueillette" },
     { id: "delivery", en: "Delivery", fr: "Livraison" },
-    { id: "live-music", en: "Live music", fr: "Musique live" },
-    { id: "sports", en: "Sports", fr: "Sports" },
-    { id: "wifi", en: "Wi-Fi", fr: "Wi-Fi" },
   ],
 
+  /** No social profile of the brand is recorded yet. */
   social: {
-    instagram: "https://www.instagram.com/ppp_pizzeria/",
-    facebook: "https://www.facebook.com/pppmtl.com1",
-    x: "https://x.com/pppmtlnord",
-    pinterest: "https://ca.pinterest.com/pppmtl",
+    instagram: null as string | null,
+    facebook: null as string | null,
+    x: null as string | null,
+    pinterest: null as string | null,
   },
 
-  /**
-   * Listed on Google but named for Montréal-Nord — kept as a legacy external
-   * link only. NOT the canonical NDG ordering menu.
-   */
-  legacyExternalMenuUrl: "https://linktr.ee/pppmontrealnord",
+  legacyExternalMenuUrl: null as string | null,
 } as const;
 
 /**
- * Only current PPP-brand profiles. Legacy Montréal-Nord directory records are
- * deliberately excluded so NDG structured data stays unambiguous.
+ * Only current Déjeuner Montréal profiles (none recorded yet).
  */
 export const businessSameAs = [pppBusiness.website, ...currentBrandSameAs];
 
@@ -130,7 +123,7 @@ export function businessJsonLd() {
     url: pppBusiness.website,
     telephone: pppBusiness.phone.e164,
     priceRange: pppBusiness.googleProfile.priceRange ?? undefined,
-    servesCuisine: ["Pizza", "Rotisserie Chicken", "Poutine"],
+    servesCuisine: ["Snack bar", "Combos", "Poutine"],
     address: {
       "@type": "PostalAddress",
       streetAddress: pppBusiness.address.line1,

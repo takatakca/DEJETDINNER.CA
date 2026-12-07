@@ -29,17 +29,17 @@ export const Route = createFileRoute("/order")({
   },
   head: () => ({
     meta: [
-      { title: "Order Online | PPP Pizzeria NDG — Pickup & Delivery" },
+      { title: "Order Online | Déjeuner Montréal NDG — Pickup & Delivery" },
       {
         name: "description",
         content:
-          "Build your PPP order from the Notre-Dame-de-Grâce menu: fried chicken, trios, poutine, subs, pitas and pizza. Pickup or delivery from 6280 Av. Somerled.",
+          "Build your Déjeuner Montréal order from the Notre-Dame-de-Grâce menu: fried chicken, trios, poutine, subs, pitas and pizza. Pickup or delivery from 6280 Av. Somerled.",
       },
-      { property: "og:title", content: "Order Online | PPP Pizzeria NDG" },
+      { property: "og:title", content: "Order Online | Déjeuner Montréal NDG" },
       {
         property: "og:description",
         content:
-          "Search the PPP NDG menu by text or voice, build your order and continue by phone or app.",
+          "Search the Déjeuner Montréal NDG menu by text or voice, build your order and continue by phone or app.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/order") },

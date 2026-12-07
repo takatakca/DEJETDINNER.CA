@@ -1,5 +1,5 @@
 /**
- * PPP ORDER SERVICE — SERVER ONLY.
+ * Déjeuner Montréal ORDER SERVICE — SERVER ONLY.
  *
  * The single place an order is validated, created, submitted, cancelled and
  * read. The browser never talks to a provider; it talks to server functions,

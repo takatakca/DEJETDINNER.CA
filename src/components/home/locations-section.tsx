@@ -9,7 +9,6 @@ import {
   Tv,
   Wifi,
 } from "lucide-react";
-import storefront from "@/assets/storefront-night.jpg";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
@@ -47,25 +46,16 @@ export function LocationsSection() {
         {/* Store visual + map */}
         <Reveal className="relative">
           <div className="relative h-56 overflow-hidden lg:h-[22rem]">
-            <img
-              src={storefront}
-              alt={t(
-                "PPP Pizzeria on Avenue Somerled in Notre-Dame-de-Grâce at night",
-                "PPP Pizzeria sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
-              )}
-              loading="lazy"
-              className="ken-burns h-full w-full object-cover"
-            />
             <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/25 to-transparent" />
             <p className="absolute bottom-3 left-4 font-display text-4xl uppercase leading-[0.85] lg:text-6xl">
-              {t("Your PPP", "Votre PPP")}
+              {t("Your Déjeuner Montréal", "Votre Déjeuner Montréal")}
               <span className="block text-flame">{store.neighborhood}</span>
             </p>
           </div>
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to PPP NDG", "Carte vers PPP NDG")}
+                title={t("Map to Déjeuner Montréal NDG", "Carte vers Déjeuner Montréal NDG")}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -84,7 +74,7 @@ export function LocationsSection() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-display text-3xl uppercase leading-none lg:text-5xl">
-                {t("PPP Pizzeria", "PPP Pizzeria")}
+                {t("Déjeuner Montréal", "Déjeuner Montréal")}
               </h2>
               <p className="mt-1 font-display text-lg uppercase tracking-[0.2em] text-accent">
                 {store.neighborhood}
@@ -92,7 +82,7 @@ export function LocationsSection() {
             </div>
             {googleProfile.rating != null && (
               <a
-                href={store.google.reviewsUrl ?? externalPresence.discovery.google}
+                href={store.google.reviewsUrl ?? externalPresence.discovery.google ?? undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 border border-border px-3 py-2 text-right focus-ppp hover:border-primary"
@@ -210,7 +200,7 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to PPP NDG", "Carte vers PPP NDG")}
+                title={t("Map to Déjeuner Montréal NDG", "Carte vers Déjeuner Montréal NDG")}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

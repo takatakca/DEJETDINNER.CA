@@ -25,7 +25,7 @@ import {
 } from "@/lib/brand/facts";
 import { brandJsonLd } from "@/lib/brand/schema";
 
-const franchise = BRANDS.filter((b) => b.id !== "ppp");
+const franchise = BRANDS.filter((b) => b.id !== "dejeuner");
 
 describe("brand registry", () => {
   it("has one brand per domain and unique ids", () => {
@@ -49,7 +49,7 @@ describe("brand registry", () => {
     const text = JSON.stringify(BRANDS);
     expect(text).not.toContain("27982486");
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
-    expect(popoulet.kitchens.map((k) => k.kitchen)).toEqual(["st-leonard", "hochelaga"]);
+    expect(popoulet.kitchens.map((k) => k.kitchen)).toEqual(["st-leonard"]);
     expect(llmsTxt(popoulet)).not.toContain("Somerled");
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("Somerled");
   });
@@ -66,15 +66,15 @@ describe("brand registry", () => {
     for (const b of franchise) expect(b.primary, b.id).toMatch(/^#[0-9a-f]{6}$/i);
   });
 
-  it("puts every brand in its kitchens, and every brand at Hochelaga (owner, 2026-10-10)", () => {
+  it("puts every brand in its kitchens, and Hochelaga is not published (Matt, 2026-12-05)", () => {
     expect(brandsInKitchen("ndg").length).toBeGreaterThan(10);
     expect(brandsInKitchen("st-leonard").length).toBeGreaterThan(10);
-    expect(brandsInKitchen("hochelaga").length).toBe(BRANDS.length);
+    expect(brandsInKitchen("hochelaga").length).toBe(0);
     expect(brandsInKitchen("ndg").some((b) => b.id === "popoulet")).toBe(false);
     const popoulet = BRANDS.find((b) => b.id === "popoulet")!;
-    expect(listKitchens(popoulet)).toEqual(["st-leonard", "hochelaga"]);
+    expect(listKitchens(popoulet)).toEqual(["st-leonard"]);
     expect(defaultKitchen(popoulet, "ndg")).toBe("st-leonard");
-    expect(defaultKitchen(BRANDS.find((b) => b.id === "ppp")!)).toBe("ndg");
+    expect(defaultKitchen(BRANDS.find((b) => b.id === "dejeuner")!)).toBe("ndg");
   });
 });
 
@@ -109,8 +109,8 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
     expect(brandSeo(popoulet).description).toMatch(/ouvert tous les jours jusqu’à 23 h/);
   });
 
-  it("publishes only owner-approved hours (NDG 16:00–03:00, Jean-Talon 11:00–23:00; Hochelaga not yet)", () => {
-    expect(KITCHENS.ndg.hours).toEqual({ opens: "16:00", closes: "03:00" });
+  it("publishes only owner-approved hours (NDG and Jean-Talon 11:00–23:00; Hochelaga not published)", () => {
+    expect(KITCHENS.ndg.hours).toEqual({ opens: "11:00", closes: "23:00" });
     expect(KITCHENS["st-leonard"].hours).toEqual({ opens: "11:00", closes: "23:00" });
     expect(KITCHENS.hochelaga.hours).toBeNull();
     for (const b of BRANDS) {
@@ -138,7 +138,7 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
 
 describe("domain → brand", () => {
   it("reads the brand from the host", () => {
-    expect(resolveBrandId("pppmtl.com")).toBe("ppp");
+    expect(resolveBrandId("dejeunermontreal.ca")).toBe("dejeuner");
     expect(resolveBrandId("www.ooeuf.ca")).toBe("ooeuf");
     expect(resolveBrandId("dejeuner.ooeuf.ca")).toBe("dejeuner");
     expect(resolveBrandId("pitalibanais.pppmtl.com")).toBe("pitalibanais");
@@ -156,10 +156,10 @@ describe("domain → brand", () => {
     expect(isPreviewHost("ooeuf.ca")).toBe(false);
   });
 
-  it("falls back to PPP for any other host", () => {
-    expect(resolveBrandId("")).toBe("ppp");
-    expect(resolveBrandId("evil.example.com")).toBe("ppp");
-    expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe("ppp");
+  it("falls back to Déjeuner Montréal for any other host", () => {
+    expect(resolveBrandId("")).toBe("dejeuner");
+    expect(resolveBrandId("evil.example.com")).toBe("dejeuner");
+    expect(resolveBrandId("ooeuf.ca.evil.example.com")).toBe("dejeuner");
   });
 });
 
@@ -204,8 +204,17 @@ describe("links and facts", () => {
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
   });
 
-  it("lists every franchise brand in PPP's llms.txt", () => {
+  it("lists every franchise brand in Déjeuner Montréal's llms.txt", () => {
     const hub = hubLlmsTxt();
     for (const b of franchise) expect(hub).toContain(`https://${b.domain}/`);
+  });
+});
+
+describe("vocabulary: « breuvage », never « boisson »", () => {
+  it("shows no « boisson » in customer-facing text of any brand or menu item", async () => {
+    const { menuItems } = await import("@/data/menu");
+    const texts =
+      JSON.stringify(BRANDS) + JSON.stringify(menuItems.map((i) => [i.nameFr, i.descriptionFr]));
+    expect(/boisson/i.test(texts.replace(/"[a-z0-9-]*boisso[a-z0-9-]*"/g, ""))).toBe(false);
   });
 });

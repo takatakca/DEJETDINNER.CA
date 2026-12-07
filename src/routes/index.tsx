@@ -17,13 +17,10 @@ import { AppPreview } from "@/components/home/app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
-import { WhatPeopleSay } from "@/components/home/what-people-say";
 import { NeedHelp } from "@/components/home/need-help";
 import { LocationsSection } from "@/components/home/locations-section";
 import { LocationStrip } from "@/components/home/location-strip";
-import { StoryBand } from "@/components/home/story-band";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
-import { FranchiseCareers } from "@/components/home/franchise-careers";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { businessJsonLd, pppBusiness } from "@/config/business";
@@ -58,7 +55,7 @@ function franchiseHomeHead(brand: Brand) {
 export const Route = createFileRoute("/")({
   head: () => {
     const brand = currentBrand();
-    return brand.id === "ppp" ? pppHomeHead() : franchiseHomeHead(brand);
+    return brand.id === "dejeuner" ? pppHomeHead() : franchiseHomeHead(brand);
   },
   component: Index,
 });
@@ -66,17 +63,17 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "PPP Pizzeria Montreal | Pizza, Chicken & Poutine in NDG" },
+      { title: "Déjeuner Montréal | Pizza, Chicken & Poutine in NDG" },
       {
         name: "description",
         content:
-          "Order pickup or delivery from PPP Pizzeria Montreal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
+          "Order pickup or delivery from Déjeuner Montréal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
       },
-      { property: "og:title", content: "PPP Pizzeria NDG | Poulet · Pizza · Poutine" },
+      { property: "og:title", content: "Déjeuner Montréal NDG | Poulet · Pizza · Poutine" },
       {
         property: "og:description",
         content:
-          "Voice and text food search, pickup or delivery, combos and PPP Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Voice and text food search, pickup or delivery, combos and Déjeuner Montréal Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -89,7 +86,7 @@ function pppHomeHead() {
 
 function Index() {
   const brand = useBrand();
-  if (brand.id !== "ppp") {
+  if (brand.id !== "dejeuner") {
     return (
       <FranchiseShell>
         <BrandStorePage brand={brand} origin={currentOrigin()} />
@@ -117,11 +114,8 @@ function PPPIndex() {
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />
-        <StoryBand />
-        <WhatPeopleSay />
         <FreshFromPPP />
         <NeedHelp />
-        <FranchiseCareers />
       </main>
       <PPPFooter />
       <MobileOrderBar />

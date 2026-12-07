@@ -2,6 +2,18 @@
 
 Signé : Taktak.
 
+2026-12-06 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon) | Clone pppmtl rebrandé Déjeuner Montréal : tests 275 verts, build OK | Matt : domaine, Clover LIVE, logo/photos ; voir docs/TASK_QUEUE.md
+
+## 2026-12-06 — clone pppmtl finalisé (vérifié)
+
+- Fait : copie pppmtl (db018e1) + rebrand (nom, logo-texte, textes, 2 cuisines, 11 h–23 h, 450-999-4999, menu limité aux plats Déjeuner, « breuvage » avec test), Hochelaga retiré des marques sœurs, tests 275/275, build OK.
+- Analyse concurrent : pierrettepatates.com (illisible : robots.txt), order.online (erreur), labelleprovince.com (permission non accordée). Aucune donnée concurrente inventée ; à refaire avec une URL de Matt.
+- Blocage : connecteur Google Drive déconnecté (reconnexion requise) : notes Drive non écrites.
+- Reste : voir docs/TASK_QUEUE.md.
+
+— Taktak
+
+
 ## 2026-12-05 — reprise et site statique
 
 ### AVANT — état lu (vérifié en direct)

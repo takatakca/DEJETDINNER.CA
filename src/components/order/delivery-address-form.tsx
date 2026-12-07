@@ -101,14 +101,17 @@ export function DeliveryAddressForm({
             onChange={(e) => set("save", e.target.checked)}
             className="h-4 w-4 accent-[oklch(0.55_0.2_25)]"
           />
-          {t("Save this address to my PPP account", "Enregistrer cette adresse à mon compte PPP")}
+          {t(
+            "Save this address to my Déjeuner Montréal account",
+            "Enregistrer cette adresse à mon compte Déjeuner Montréal",
+          )}
         </label>
       )}
 
       <p className="border border-dashed border-border p-3 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
         {t(
-          "This address is saved on this device until your PPP account is connected.",
-          "Cette adresse est enregistrée sur cet appareil jusqu'à la connexion de votre compte PPP.",
+          "This address is saved on this device until your Déjeuner Montréal account is connected.",
+          "Cette adresse est enregistrée sur cet appareil jusqu'à la connexion de votre compte Déjeuner Montréal.",
         )}
       </p>
 

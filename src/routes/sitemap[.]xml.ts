@@ -23,7 +23,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/gift-cards", changefreq: "monthly", priority: "0.4" },
         ];
         const entries: SitemapEntry[] =
-          currentBrand().id !== "ppp"
+          currentBrand().id !== "dejeuner"
             ? franchise
             : [
                 { path: "/marques", changefreq: "weekly", priority: "0.8" },
@@ -35,7 +35,6 @@ export const Route = createFileRoute("/sitemap.xml")({
                 { path: "/track", changefreq: "weekly", priority: "0.6" },
                 { path: "/phone-order", changefreq: "monthly", priority: "0.5" },
                 { path: "/connect", changefreq: "monthly", priority: "0.5" },
-                { path: "/around-the-web", changefreq: "monthly", priority: "0.5" },
                 { path: "/locations", changefreq: "weekly", priority: "0.8" },
                 ...restaurantLocations.map<SitemapEntry>((l) => ({
                   path: `/locations/${l.slug}`,
@@ -43,8 +42,6 @@ export const Route = createFileRoute("/sitemap.xml")({
                   priority: l.lifecycleStatus === "open" ? "0.8" : "0.4",
                 })),
                 { path: "/about", changefreq: "monthly", priority: "0.6" },
-                { path: "/franchise", changefreq: "monthly", priority: "0.6" },
-                { path: "/careers", changefreq: "monthly", priority: "0.5" },
                 { path: "/support", changefreq: "monthly", priority: "0.5" },
                 { path: "/faq", changefreq: "monthly", priority: "0.5" },
                 { path: "/contact", changefreq: "monthly", priority: "0.5" },

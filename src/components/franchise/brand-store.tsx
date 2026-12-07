@@ -46,11 +46,11 @@ const CHANNEL_ID = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" }
 
 /** Square brand mark (the logo) of any brand, not only the site's own. */
 export function BrandMark({ brand, className = "" }: { brand: Brand; className?: string }) {
-  if (brand.id === "ppp") {
+  if (brand.id === "dejeuner") {
     return (
       <img
         src="/brand/ppp-pizzeria-logo.png"
-        alt="PPP Pizzeria"
+        alt="Déjeuner Montréal"
         className={`bg-black object-contain p-1 ${className}`}
         loading="lazy"
       />
@@ -66,7 +66,7 @@ export function BrandMark({ brand, className = "" }: { brand: Brand; className?:
 }
 
 function bannerItem(brand: Brand): MenuItem | null {
-  if (brand.id === "ppp") return menuRepository.getPopularItems(null, 1)[0] ?? null;
+  if (brand.id === "dejeuner") return menuRepository.getPopularItems(null, 1)[0] ?? null;
   return itemForClover(brand.heroItems[0] ?? "") ?? brandItems(brand)[0] ?? null;
 }
 
@@ -490,7 +490,7 @@ function SameKitchen({ brand }: { brand: Brand }) {
   );
 }
 
-/** Opens a brand inside this site (same cart): its store page, or PPP's full menu. */
+/** Opens a brand inside this site (same cart): its store page, or Déjeuner Montréal's full menu. */
 function BrandLink({
   brand,
   className,
@@ -500,7 +500,7 @@ function BrandLink({
   className?: string;
   children: React.ReactNode;
 }) {
-  if (brand.id === "ppp") {
+  if (brand.id === "dejeuner") {
     return (
       <Link to="/menu" className={className}>
         {children}
@@ -610,7 +610,7 @@ export function KitchenView({ kitchen, options }: { kitchen: KitchenId; options:
       <ul className="mx-auto mt-8 grid max-w-6xl gap-4 px-4 pb-24 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
         {brands.map((b, index) => {
           const banner = bannerItem(b);
-          const dishes = b.id === "ppp" ? null : brandItems(b).length;
+          const dishes = b.id === "dejeuner" ? null : brandItems(b).length;
           return (
             <li key={b.id}>
               <BrandLink brand={b} className="group block h-full focus-ppp">

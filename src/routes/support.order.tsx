@@ -9,16 +9,16 @@ import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
 export const Route = createFileRoute("/support/order")({
   head: () => ({
     meta: [
-      { title: "Order help | PPP Pizzeria Montréal" },
+      { title: "Order help | Déjeuner Montréal" },
       {
         name: "description",
         content:
-          "Look up a PPP order with your phone number and order number, or reach the restaurant directly for immediate help.",
+          "Look up a Déjeuner Montréal order with your phone number and order number, or reach the restaurant directly for immediate help.",
       },
-      { property: "og:title", content: "PPP order help" },
+      { property: "og:title", content: "Déjeuner Montréal order help" },
       {
         property: "og:description",
-        content: "Find your PPP order or reach the restaurant directly.",
+        content: "Find your Déjeuner Montréal order or reach the restaurant directly.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -102,7 +102,7 @@ function OrderSupportPage() {
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               className="mt-1 w-full border border-border bg-card px-3 py-3 text-base"
-              placeholder="PPP-000000"
+              placeholder="DJM-000000"
             />
           </label>
           <button

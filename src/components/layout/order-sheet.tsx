@@ -17,7 +17,7 @@ export function OrderSheet() {
   const { orderSheetOpen, closeOrderSheet, mode, setMode, openLocationSheet, locationId, t, lang } =
     usePPP();
   const brand = useBrand();
-  // PPP's own store links on pppmtl.com; the brand's live store pages on a franchise domain.
+  // Déjeuner Montréal's own store links on dejeunermontreal.ca; the brand's live store pages on a franchise domain.
   const orderingChannels = useOrderingChannels(lang);
   const location = useSelectedLocation();
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ export function OrderSheet() {
   const direct = channels.find((c) => c.id === "direct");
   const pppPhone = channels.find((c) => c.id === "phone");
   const phone =
-    brand.id === "ppp" ? pppPhone : { ...pppPhone, href: `tel:${brandPhone(brand).e164}` };
+    brand.id === "dejeuner" ? pppPhone : { ...pppPhone, href: `tel:${brandPhone(brand).e164}` };
 
   const beginDirect = () => {
     const result = startOrder({ locationId, mode, channel: "direct" });
@@ -132,7 +132,10 @@ export function OrderSheet() {
           >
             <span>
               <span className="block font-display text-2xl uppercase leading-none text-primary-foreground">
-                {t("Order direct with PPP", "Commander direct avec PPP")}
+                {t(
+                  "Order direct with Déjeuner Montréal",
+                  "Commander direct avec Déjeuner Montréal",
+                )}
               </span>
               <span className="mt-1 block text-xs uppercase tracking-widest text-primary-foreground/80">
                 {t("Best price · earn points", "Meilleur prix · gagnez des points")}
@@ -143,8 +146,8 @@ export function OrderSheet() {
           {direct?.href === null && (
             <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
               {t(
-                "Direct checkout opens in the PPP menu below.",
-                "La commande directe s'ouvre dans le menu PPP ci-dessous.",
+                "Direct checkout opens in the Déjeuner Montréal menu below.",
+                "La commande directe s'ouvre dans le menu Déjeuner Montréal ci-dessous.",
               )}
             </p>
           )}

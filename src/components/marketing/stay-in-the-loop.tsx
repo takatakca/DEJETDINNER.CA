@@ -5,7 +5,7 @@ import { marketingPersistenceEnabled } from "@/lib/marketing-consent";
 
 /**
  * Optional marketing subscription. Consent is never pre-checked and is never
- * required to create a PPP account.
+ * required to create a Déjeuner Montréal account.
  */
 export function StayInTheLoop({ compact = false }: { compact?: boolean }) {
   const { t } = usePPP();
@@ -58,8 +58,8 @@ export function StayInTheLoop({ compact = false }: { compact?: boolean }) {
             className="mt-0.5 accent-[var(--primary)]"
           />
           {t(
-            "Email me PPP offers and new menu drops.",
-            "Recevoir les offres PPP et les nouveautés par courriel.",
+            "Email me Déjeuner Montréal offers and new menu drops.",
+            "Recevoir les offres Déjeuner Montréal et les nouveautés par courriel.",
           )}
         </label>
         <label className="flex items-start gap-2 text-xs text-muted-foreground">

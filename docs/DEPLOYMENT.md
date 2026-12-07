@@ -1,3 +1,5 @@
+> **Hérité de pppmtl.** Les noms « PPP » et pppmtl.com y désignent la base de code d'origine ; pour Déjeuner Montréal les valeurs réelles (domaine dejeunermontreal.ca non acheté, cible Coolify, identifiants Clover LIVE) restent à fournir par Matt. Aucun secret n'est stocké ici.
+
 # PPPMTL — deployment and verification
 
 The application is a **server-rendered TanStack Start / Nitro Node application**. Static shared hosting by itself cannot receive Clover signed webhooks or keep checkout secrets.

@@ -30,7 +30,7 @@ export function useBrand(): Brand {
   return useContext(BrandContext);
 }
 
-/** PPP keeps its own home page and links; every other brand uses the franchise front. */
+/** Déjeuner Montréal keeps its own home page and links; every other brand uses the franchise front. */
 export function useIsPPP(): boolean {
   return useBrand().id === DEFAULT_BRAND_ID;
 }
@@ -65,7 +65,7 @@ export function brandKitchens(brand: Brand, lang: "en" | "fr" | "es"): BrandKitc
 const PLATFORM_TO_CHANNEL = { ubereats: "uber_eats", doordash: "doordash", skip: "skip" } as const;
 
 /**
- * Delivery-app buttons for the order sheet and the mobile menu: PPP's own channels on PPP, the brand's live
+ * Delivery-app buttons for the order sheet and the mobile menu: Déjeuner Montréal's own channels on Déjeuner Montréal, the brand's live
  * store pages elsewhere (first kitchen that has one per app).
  */
 export function useOrderingChannels(lang: "en" | "fr" | "es"): OrderingChannelConfig[] {

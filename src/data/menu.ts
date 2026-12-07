@@ -1,13 +1,3 @@
-import foodPizza from "@/assets/food-pizza.jpg";
-import foodChicken from "@/assets/food-chicken.jpg";
-import foodPoutine from "@/assets/food-poutine.jpg";
-import foodPita from "@/assets/food-pita.jpg";
-import foodBurger from "@/assets/food-burger.jpg";
-import foodDessert from "@/assets/food-dessert.jpg";
-import comboPita from "@/assets/combo-pita.jpg";
-import comboBurger from "@/assets/combo-burger.jpg";
-import menuRotisserie from "@/assets/menu-rotisserie.jpg";
-
 import { pppBusiness } from "@/config/business";
 import { externalPresence } from "@/config/external-presence";
 import { generatedCategories, generatedItems } from "@/data/catalog.generated";
@@ -124,7 +114,7 @@ export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c
 /**
  * 175 published NDG items across 17 categories, generated from the restaurant's
  * live ordering menu. Facts (names, prices, promos, option groups) are real;
- * customer-facing wording is PPP's own.
+ * customer-facing wording is Déjeuner Montréal's own.
  */
 const popularSet = new Set(mostOrderedItemIds);
 
@@ -152,12 +142,12 @@ function fromItem(itemId: string, fallbackImage: string) {
 
 export const offers: Offer[] = [
   {
-    id: "off-3mcx",
-    titleEn: "3 pc chicken + fries + coleslaw + Pepsi",
-    titleFr: "3 MCX poulet + frites + salade de chou + Pepsi",
-    descriptionEn: "The 3-piece fried chicken combo: fries, sauce, coleslaw and a Pepsi.",
-    descriptionFr: "Le combo poulet frit 3 morceaux : frites, sauce, salade de chou et Pepsi.",
-    ...fromItem("3-mcx-frites-sauce-salade-de-chou-pepsi", foodChicken),
+    id: "off-trio-3",
+    titleEn: "Trio #3: double cheeseburger",
+    titleFr: "Trio #3 : cheeseburger double",
+    descriptionEn: "Double cheeseburger with onion rings, fries and a breuvage.",
+    descriptionFr: "Cheeseburger double avec rondelles d’oignon, frites et breuvage.",
+    ...fromItem("trio-3-cheeseburger-double-rondelles-d-oignon-boisso", ""),
     compareAtPrice: null,
     locationIds: [NDG],
     modes: ["pickup", "delivery"],
@@ -165,12 +155,12 @@ export const offers: Offer[] = [
     endsAt: null,
   },
   {
-    id: "off-4mcx",
-    titleEn: "4 pc chicken + fries + coleslaw + Pepsi",
-    titleFr: "4 MCX poulet + frites + salade de chou + Pepsi",
-    descriptionEn: "The 4-piece fried chicken combo: fries, sauce, coleslaw and a Pepsi.",
-    descriptionFr: "Le combo poulet frit 4 morceaux : frites, sauce, salade de chou et Pepsi.",
-    ...fromItem("4-mcx-frites-sauce-salade-de-chou-pepsi", foodChicken),
+    id: "off-trio-8",
+    titleEn: "Trio #8: 2 Michigan hot dogs",
+    titleFr: "Trio #8 : 2 hot-dogs Michigan",
+    descriptionEn: "Two Michigan hot dogs, fries and a breuvage.",
+    descriptionFr: "Deux hot-dogs Michigan, frites et breuvage.",
+    ...fromItem("trio-8-2-hot-dogs-michigan-frites-breuvage", ""),
     compareAtPrice: null,
     locationIds: [NDG],
     modes: ["pickup", "delivery"],
@@ -179,11 +169,11 @@ export const offers: Offer[] = [
   },
   {
     id: "off-poutine",
-    titleEn: "Classic Poutine",
-    titleFr: "Poutine classique",
-    descriptionEn: "Fries, cheese curds and gravy — mini to large.",
-    descriptionFr: "Frites, fromage en grains et sauce — mini à grande.",
-    ...fromItem("poutine-classique", foodPoutine),
+    titleEn: "All-dressed poutine",
+    titleFr: "Poutine toute garnie",
+    descriptionEn: "Our all-dressed poutine.",
+    descriptionFr: "Notre poutine toute garnie.",
+    ...fromItem("poutine-toute-garnie", ""),
     compareAtPrice: null,
     locationIds: [NDG],
     modes: ["pickup", "delivery"],
@@ -196,21 +186,15 @@ export const locations: Location[] = [
   {
     id: NDG,
     slug: "notre-dame-de-grace",
-    name: `PPP ${pppBusiness.shortLocationName}`,
+    name: `Déjeuner Montréal ${pppBusiness.shortLocationName}`,
     address: pppBusiness.address.line1,
     city: pppBusiness.address.city,
     province: pppBusiness.address.province,
     postalCode: pppBusiness.address.postalCode,
     phone: pppBusiness.phone.display,
     hours: null,
-    services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
-    channels: [
-      { id: "direct", label: "PPP Direct", kind: "direct" },
-      { id: "ubereats", label: "Uber Eats", kind: "marketplace" },
-      { id: "doordash", label: "DoorDash", kind: "marketplace" },
-      { id: "skip", label: "SkipTheDishes", kind: "marketplace" },
-      { id: "tgtg", label: "Too Good To Go", kind: "surplus" },
-    ],
+    services: ["Pickup", "Delivery"],
+    channels: [{ id: "direct", label: "Déjeuner Montréal Direct", kind: "direct" }],
     status: "open",
     links: {
       directPickupUrl: null,

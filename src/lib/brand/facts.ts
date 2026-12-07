@@ -44,10 +44,10 @@ export function googleMapsUrl(cid: string): string {
   return `https://www.google.com/maps?cid=${cid}`;
 }
 
-/** Brands cooking in one kitchen (PPP first, then A–Z). */
+/** Brands cooking in one kitchen (Déjeuner Montréal first, then A–Z). */
 export function brandsInKitchen(kitchen: KitchenId): Brand[] {
   return BRANDS.filter((b) => b.kitchens.some((k) => k.kitchen === kitchen)).sort((a, b) =>
-    a.id === "ppp" ? -1 : b.id === "ppp" ? 1 : a.name.localeCompare(b.name, "fr"),
+    a.id === "dejeuner" ? -1 : b.id === "dejeuner" ? 1 : a.name.localeCompare(b.name, "fr"),
   );
 }
 
@@ -153,10 +153,11 @@ export function brandSeo(brand: Brand): { title: string; description: string } {
   const lateAt = lateAtNdg(brand);
   const sl = KITCHENS["st-leonard"].hours;
   // Only approved hours appear in titles: NDG hours are null until the owner confirms them.
+  const placeHours = ndg ? KITCHENS.ndg.hours : sl;
   const late = lateAt
     ? "ouvert tard"
-    : !ndg && sl
-      ? `ouvert jusqu’à ${formatTime(sl.closes, "fr")}`
+    : placeHours
+      ? `ouvert jusqu’à ${formatTime(placeHours.closes, "fr")}`
       : null;
   const titles = [
     late && `${brand.name} : ${brand.titleHead} à ${place}, ${late} | Commander`,
@@ -168,10 +169,10 @@ export function brandSeo(brand: Brand): { title: string; description: string } {
 
   const lead = lateAt
     ? `${cap(brand.titleHead)} ouvert tard à NDG, jusqu’à ${formatTime(lateAt, "fr")}`
-    : ndg
-      ? `${cap(brand.titleHead)} à NDG (Montréal)`
-      : sl
-        ? `${cap(brand.titleHead)} ouvert tous les jours jusqu’à ${formatTime(sl.closes, "fr")}, à Saint-Léonard (Montréal)`
+    : placeHours
+      ? `${cap(brand.titleHead)} ouvert tous les jours jusqu’à ${formatTime(placeHours.closes, "fr")}, à ${ndg ? "NDG" : "Saint-Léonard"} (Montréal)`
+      : ndg
+        ? `${cap(brand.titleHead)} à NDG (Montréal)`
         : `${cap(brand.titleHead)} à Saint-Léonard (Montréal)`;
   const order = ndg
     ? `Commandez en ligne, cueillette${hasDelivery(brand) ? " ou livraison" : ""}.`
@@ -306,15 +307,15 @@ export function llmsTxt(brand: Brand): string {
   return `${lines.join("\n")}\n`;
 }
 
-/** llms.txt on PPP's domain: PPP first, then every brand of the group with its own site. */
+/** llms.txt on Déjeuner Montréal's domain: Déjeuner Montréal first, then every brand of the group with its own site. */
 export function hubLlmsTxt(): string {
-  const ppp = BRANDS.find((b) => b.id === "ppp")!;
+  const ppp = BRANDS.find((b) => b.id === "dejeuner")!;
   const lines = [
     llmsTxt(ppp).trimEnd(),
     "",
     "## Les restaurants de nos cuisines (NDG et Saint-Léonard)",
   ];
-  for (const b of BRANDS.filter((x) => x.id !== "ppp")) {
+  for (const b of BRANDS.filter((x) => x.id !== "dejeuner")) {
     const where = b.kitchens.map((k) => KITCHENS[k.kitchen].labelFr).join(" et ");
     lines.push(
       `- ${b.name} (${b.cuisine.fr.join(", ")}) · ${where} : ${brandOrigin(b)}/ · ${brandOrigin(b)}/llms.txt`,

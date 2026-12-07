@@ -18,7 +18,6 @@ const navItems: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
   { key: "navigation.franchise", href: "#franchise" },
-  { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 
 const mobileRoutes = [
@@ -37,7 +36,6 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.careers", href: "#franchise" },
   { key: "navigation.franchise", href: "#franchise" },
   { key: "navigation.contact", href: "#locations" },
-  { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 
 export function PPPHeader() {
@@ -46,7 +44,7 @@ export function PPPHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const brand = useBrand();
-  const isPPP = brand.id === "ppp";
+  const isPPP = brand.id === "dejeuner";
   const { lang } = usePPP();
   const orderingChannels = useOrderingChannels(lang);
   const kitchenLabel = isPPP
@@ -65,7 +63,7 @@ export function PPPHeader() {
       {/* Utility strip — location + mode always visible, marketplaces secondary */}
       <div className="hidden border-b border-border bg-background lg:block">
         <div className="mx-auto flex h-8 max-w-[110rem] items-center gap-4 px-4 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-muted-foreground sm:px-6">
-          {/* PPP's store picker; a franchise domain shows its own kitchens instead. */}
+          {/* Déjeuner Montréal's store picker; a franchise domain shows its own kitchens instead. */}
           {isPPP ? (
             <button
               onClick={openLocationSheet}
@@ -156,7 +154,7 @@ export function PPPHeader() {
             ))}
           </nav>
 
-          {/* Mobile: location chip lives in the bar so it is never lost (PPP); a franchise shows its name. */}
+          {/* Mobile: location chip lives in the bar so it is never lost (Déjeuner Montréal); a franchise shows its name. */}
           {isPPP ? (
             <button
               onClick={openLocationSheet}
@@ -292,7 +290,7 @@ export function PPPHeader() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit PPP Pizzeria on ${s.name}`}
+                  aria-label={`Visit Déjeuner Montréal on ${s.name}`}
                   className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground focus-ppp"
                 >
                   <s.Icon className="h-3.5 w-3.5 text-primary" />

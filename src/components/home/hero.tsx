@@ -9,18 +9,19 @@ import { orderSearch } from "@/lib/order-links";
 import { track } from "@/lib/analytics";
 import { pppBusiness } from "@/config/business";
 import { usePointerDepth } from "@/components/motion/reveal";
+import { useBrand } from "@/context/brand";
+import { KITCHENS } from "@/config/brands";
 
 const cravings = [
   { en: "Poutine", fr: "Poutine" },
-  { en: "Chicken", fr: "Poulet" },
-  { en: "Pizza", fr: "Pizza" },
-  { en: "Shawarma", fr: "Shawarma" },
+  { en: "Hot dog", fr: "Hot-dog" },
   { en: "Burger", fr: "Burger" },
   { en: "Combos", fr: "Combos" },
 ];
 
 export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
+  const brand = useBrand();
   const location = useSelectedLocation();
   const { containerRef, layer } = usePointerDepth(14);
   const showcase = menuRepository.getPopularItems(locationId, 3);
@@ -53,7 +54,9 @@ export function Hero() {
         <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8">
           <div className="min-w-0">
             <p className="rise-in flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[0.6rem] uppercase tracking-[0.35em] text-accent">
-              <span>{pppBusiness.neighbourhood} · 6280 Somerled</span>
+              <span>
+                {pppBusiness.neighbourhood} · {KITCHENS.ndg.street}
+              </span>
               {pppBusiness.googleProfile.rating != null && (
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
                   <Star className="h-3 w-3 fill-current text-accent" />
@@ -63,10 +66,10 @@ export function Hero() {
             </p>
             <h1 className="mt-1.5 font-display text-[2.9rem] uppercase leading-[0.8] sm:text-8xl lg:text-[7rem]">
               <span className="line-rise block" style={{ animationDelay: "60ms" }}>
-                {t("Craving", "Envie de")}
+                {t(brand.hook.en[0], brand.hook.fr[0])}
               </span>
               <span className="line-rise block" style={{ animationDelay: "170ms" }}>
-                <span className="text-flame">{t("PPP?", "PPP?")}</span>
+                <span className="text-flame">{t(brand.hook.en[1], brand.hook.fr[1])}</span>
               </span>
             </h1>
             <p
@@ -74,8 +77,8 @@ export function Hero() {
               style={{ animationDelay: "280ms" }}
             >
               {t(
-                `Chicken · pizza · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
-                `Poulet · pizza · poutine, de notre cuisine NDG — ${itemCount} articles, cueillette ou livraison.`,
+                `Burgers · hot dogs · poutine, from our NDG kitchen — ${itemCount} items, pickup or delivery.`,
+                `Burgers · hot-dogs · poutine, de notre cuisine NDG — ${itemCount} articles, ramassage ou livraison.`,
               )}
             </p>
 

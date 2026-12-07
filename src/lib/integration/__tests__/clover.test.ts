@@ -231,8 +231,14 @@ describe("site slot -> Clover item map", () => {
     expect(siteSlug("Trio #2 — Cheeseburger + 6 ailes de poulet + boisson gazeuse")).toBe(
       "trio-2-cheeseburger-6-ailes-de-poulet-boisson-gazeus",
     );
-    // Four names were corrected to Clover's spelling; their ids (links) were kept on purpose.
+    // Four names were corrected to Clover's spelling, and five trio names say "breuvage" (Matt's vocabulary rule);
+    // their ids (links) were kept on purpose.
     const corrected = [
+      "trio-1-2-hamburgers-frite-boisson-gazeuse",
+      "trio-2-cheeseburger-6-ailes-de-poulet-boisson-gazeus",
+      "trio-3-cheeseburger-double-rondelles-d-oignon-boisso",
+      "trio-4-2-burgers-poulet-frite-boisson-gazeuse",
+      "trio-5-burger-poulet-6-ailes-de-poulet-boisson-gazeu",
       "tacos-boeuf-viande-hache",
       "tacos-haricots-noir",
       "1-ail-de-poulet",
@@ -433,9 +439,9 @@ describe("cart -> Clover Hosted Checkout", () => {
       customer: { name: "Marie Tremblay", phone: "+1 (514) 555-0100", email: null },
       taxRates: QUEBEC_TAX_RATES,
       urls: {
-        success: "https://pppmtl.com/orders/ord_1?paid=1",
-        failure: "https://pppmtl.com/checkout?payment=failed",
-        cancel: "https://pppmtl.com/checkout?payment=cancelled",
+        success: "https://dejeunermontreal.ca/orders/ord_1?paid=1",
+        failure: "https://dejeunermontreal.ca/checkout?payment=failed",
+        cancel: "https://dejeunermontreal.ca/checkout?payment=cancelled",
       },
     });
     expect(body.customer).toEqual({
@@ -443,7 +449,7 @@ describe("cart -> Clover Hosted Checkout", () => {
       lastName: "Tremblay",
       phoneNumber: "5145550100",
     });
-    expect(body.redirectUrls.success).toBe("https://pppmtl.com/orders/ord_1?paid=1");
+    expect(body.redirectUrls.success).toBe("https://dejeunermontreal.ca/orders/ord_1?paid=1");
     const line = body.shoppingCart.lineItems[0]!;
     expect(line).toMatchObject({
       name: "Pita / Wrap Mixte — Shish Taouk & Shawarma",
@@ -496,8 +502,8 @@ describe("Clover webhook", () => {
   });
 
   it("titles the order so the Food Hub kitchen tablet knows it is a website order", () => {
-    const title = websiteOrderTitle("PPP-ABC12", "Marie");
-    expect(title).toBe("🌐 Site web · PPP-ABC12 · Marie");
+    const title = websiteOrderTitle("DJM-ABC12", "Marie");
+    expect(title).toBe("🌐 Site web · DJM-ABC12 · Marie");
     expect(isWebsiteTitled(title)).toBe(true);
   });
 });
@@ -654,7 +660,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex")}`;
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/provider?provider=clover", {
+        new Request("https://dejeunermontreal.ca/api/public/webhooks/provider?provider=clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": sig },
@@ -662,7 +668,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
       );
     const first = await (await send()).json();
     expect(first).toMatchObject({ received: true, applied: true, titled: true, printed: true });
-    expect(title.startsWith("🌐 Site web · PPP-")).toBe(true);
+    expect(title.startsWith("🌐 Site web · DJM-")).toBe(true);
     expect(await getOrderById(created.data.id)).toMatchObject({
       paymentStatus: "PAID",
       status: "ACCEPTED",
@@ -724,13 +730,13 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const t = Math.floor(Date.now() / 1000);
     const sig = `t=${t},v1=${createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex")}`;
     await handleCloverHostedCheckoutWebhook(
-      new Request("https://pppmtl.com/api/public/webhooks/clover", {
+      new Request("https://dejeunermontreal.ca/api/public/webhooks/clover", {
         method: "POST",
         body: raw,
         headers: { "clover-signature": sig },
       }),
     );
-    expect(title).toMatch(/^🌐 Site web · PPP-[A-Z0-9]{5} · Marie · LIVRAISON$/);
+    expect(title).toMatch(/^🌐 Site web · DJM-[A-Z0-9]{5} · Marie · LIVRAISON$/);
     const titleCall = calls.find(
       (c) => c.url.includes("/orders/ORDER1") && c.init?.method === "POST",
     );
@@ -761,7 +767,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const { handleCloverHostedCheckoutWebhook } =
       await import("@/lib/integration/providers/clover/webhook");
     const forged = await handleCloverHostedCheckoutWebhook(
-      new Request("https://pppmtl.com/api/public/webhooks/provider?provider=clover", {
+      new Request("https://dejeunermontreal.ca/api/public/webhooks/provider?provider=clover", {
         method: "POST",
         body: "{}",
         headers: { "clover-signature": "t=1,v1=00" },
@@ -771,7 +777,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     expect(printed).toBe(0);
   });
 
-  it("refuses a signed merchant payment that is not linked to a PPP checkout", async () => {
+  it("refuses a signed merchant payment that is not linked to a Déjeuner Montréal checkout", async () => {
     vi.stubEnv("CLOVER_API_TOKEN", "rest_test");
     const { handleCloverHostedCheckoutWebhook } =
       await import("@/lib/integration/providers/clover/webhook");
@@ -788,7 +794,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const digest = createHmac("sha256", "whsec_test").update(`${timestamp}.${raw}`).digest("hex");
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/clover", {
+        new Request("https://dejeunermontreal.ca/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": `t=${timestamp},v1=${digest}` },
@@ -822,7 +828,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const digest = createHmac("sha256", "whsec_test").update(`${timestamp}.${raw}`).digest("hex");
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/clover", {
+        new Request("https://dejeunermontreal.ca/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": `t=${timestamp},v1=${digest}` },
@@ -852,7 +858,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
       const digest = createHmac("sha256", "whsec_test").update(`${t}.${raw}`).digest("hex");
       const signature = `t=${t},v1=${digest}`;
       return handleCloverHostedCheckoutWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/clover", {
+        new Request("https://dejeunermontreal.ca/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": signature },
@@ -870,7 +876,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     vi.stubEnv("CLOVER_API_TOKEN", "rest_test");
     const { handleCloverHostedCheckoutWebhook } =
       await import("@/lib/integration/providers/clover/webhook");
-    // Link the signed webhook's session to a real PPP-created Clover order.
+    // Link the signed webhook's session to a real Déjeuner Montréal-created Clover order.
     // This tests Clover REST failure after linkage, not the new untracked gate.
     const { createOrder } = await import("@/lib/orders/order-service");
     const { updateOrder } = await import("@/lib/orders/order-store.server");
@@ -905,7 +911,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const signature = `t=${t},v1=${digest}`;
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/clover", {
+        new Request("https://dejeunermontreal.ca/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": signature },
@@ -925,7 +931,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     vi.stubEnv("PUBLIC_SITE_URL", "not a valid URL");
     const { handleCloverHostedCheckoutWebhook } =
       await import("@/lib/integration/providers/clover/webhook");
-    // Link the signed webhook's session to a real PPP-created Clover order.
+    // Link the signed webhook's session to a real Déjeuner Montréal-created Clover order.
     // This exercises the exception after a legitimately linked checkout.
     const { createOrder } = await import("@/lib/orders/order-service");
     const { updateOrder } = await import("@/lib/orders/order-store.server");
@@ -959,7 +965,7 @@ describe("order -> Clover Hosted Checkout -> webhook (fetch mocked)", () => {
     const digest = createHmac("sha256", "whsec_test").update(`${timestamp}.${raw}`).digest("hex");
     const send = () =>
       handleCloverHostedCheckoutWebhook(
-        new Request("https://pppmtl.com/api/public/webhooks/clover", {
+        new Request("https://dejeunermontreal.ca/api/public/webhooks/clover", {
           method: "POST",
           body: raw,
           headers: { "clover-signature": `t=${timestamp},v1=${digest}` },

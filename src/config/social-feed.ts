@@ -1,28 +1,28 @@
 /**
- * Social content model for the homepage "Fresh from PPP" band.
+ * Social content model for the homepage "Fresh from Déjeuner Montréal" band.
  *
  * Today every post is `curated`/`ppp` — content written and photographed by
- * PPP itself, never presented as a real Instagram/Facebook/TikTok post. The
+ * Déjeuner Montréal itself, never presented as a real Instagram/Facebook/TikTok post. The
  * `SocialFeedRepository` seam below is shaped so a real platform adapter
  * (Instagram/Facebook/TikTok) can be plugged in later without touching any
  * component. There is no network call here.
  */
 
-import foodPizza from "@/assets/food-pizza.jpg";
-import foodChicken from "@/assets/food-chicken.jpg";
-import foodPoutine from "@/assets/food-poutine.jpg";
-import foodPita from "@/assets/food-pita.jpg";
-import foodBurger from "@/assets/food-burger.jpg";
-import foodDessert from "@/assets/food-dessert.jpg";
-import comboBurger from "@/assets/combo-burger.jpg";
-import menuRotisserie from "@/assets/menu-rotisserie.jpg";
+const foodPizza = "";
+const foodChicken = "";
+const foodPoutine = "";
+const foodPita = "";
+const foodBurger = "";
+const foodDessert = "";
+const comboBurger = "";
+const menuRotisserie = "";
 import { NDG_LOCATION_ID } from "@/config/locations";
 
 /** Where a post's content actually came from. */
 export type SocialSource = "curated" | "instagram" | "facebook" | "tiktok";
 
 /**
- * `ppp` = authored by PPP for this site (must be labelled "From PPP" and
+ * `ppp` = authored by Déjeuner Montréal for this site (must be labelled "From Déjeuner Montréal" and
  * never wear a platform badge). `platform` = a real post pulled from a
  * third-party platform (only valid once a live adapter is wired up).
  */
@@ -43,7 +43,7 @@ export interface SocialPost {
 }
 
 /**
- * PPP-authored cards. Images reuse the existing menu catalog imagery.
+ * Déjeuner Montréal-authored cards. Images reuse the existing menu catalog imagery.
  * `href: null` because there is no real per-post destination to link to —
  * the cards intentionally render as non-clickable.
  */
@@ -98,7 +98,7 @@ const curatedPosts: SocialPost[] = [
     provenance: "ppp",
     image: foodBurger,
     captionEn: "The trio lineup — burger, fries, drink, done right.",
-    captionFr: "La gamme de trios — burger, frites, boisson, comme il faut.",
+    captionFr: "La gamme de trios — burger, frites, breuvage, comme il faut.",
     href: null,
     locationId: NDG_LOCATION_ID,
     publishedAt: "2026-06-08",

@@ -13,16 +13,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/locations/")({
   head: () => ({
     meta: [
-      { title: "PPP Pizzeria Locations | Montréal & Area" },
+      { title: "Déjeuner Montréal Locations | Montréal & Area" },
       {
         name: "description",
         content:
-          "Every PPP Pizzeria location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Every Déjeuner Montréal location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
       },
-      { property: "og:title", content: "PPP Pizzeria Locations" },
+      { property: "og:title", content: "Déjeuner Montréal Locations" },
       {
         property: "og:description",
-        content: "Find an open PPP, see what's coming soon, and read our location history.",
+        content:
+          "Find an open Déjeuner Montréal, see what's coming soon, and read our location history.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },

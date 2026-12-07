@@ -1,5 +1,5 @@
 /**
- * Durable PPP orders in PostgreSQL. SERVER ONLY.
+ * Durable Déjeuner Montréal orders in PostgreSQL. SERVER ONLY.
  *
  * Used for Clover orders whenever DATABASE_URL is set (database.server.ts). PostgreSQL is then the source of
  * truth; the in-memory store is this process's cache.

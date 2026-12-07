@@ -7,7 +7,7 @@ import { brandSeo } from "@/lib/brand/facts";
 import { currentOrigin } from "@/lib/brand/current";
 
 function findBrand(id: string): Brand | undefined {
-  return BRANDS.find((b) => b.id === id && b.id !== "ppp");
+  return BRANDS.find((b) => b.id === id && b.id !== "dejeuner");
 }
 
 /**
@@ -16,8 +16,8 @@ function findBrand(id: string): Brand | undefined {
  */
 export const Route = createFileRoute("/marques/$brandId")({
   beforeLoad: ({ params }) => {
-    if (params.brandId === "ppp") {
-      throw redirect({ href: brandOrigin(getBrand("ppp")) + "/", statusCode: 301 });
+    if (params.brandId === "dejeuner") {
+      throw redirect({ href: brandOrigin(getBrand("dejeuner")) + "/", statusCode: 301 });
     }
     if (!findBrand(params.brandId)) throw notFound();
   },

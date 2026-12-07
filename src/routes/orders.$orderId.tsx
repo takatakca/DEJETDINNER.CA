@@ -11,11 +11,14 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/orders/$orderId")({
   head: ({ params }) => ({
     meta: [
-      { title: `Order #${params.orderId} | PPP Pizzeria` },
+      { title: `Order #${params.orderId} | Déjeuner Montréal` },
       { name: "robots", content: "noindex" },
-      { name: "description", content: "View your PPP order receipt and live status." },
-      { property: "og:title", content: `PPP Order #${params.orderId}` },
-      { property: "og:description", content: "Your PPP order receipt." },
+      {
+        name: "description",
+        content: "View your Déjeuner Montréal order receipt and live status.",
+      },
+      { property: "og:title", content: `Déjeuner Montréal Order #${params.orderId}` },
+      { property: "og:description", content: "Your Déjeuner Montréal order receipt." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -202,14 +205,14 @@ function OrderReceiptPage() {
               <p className="mt-2">
                 {order.interac.status === "requested"
                   ? t(
-                      "PPP Pizzeria sent you the request. Accept it in your bank app or from the email.",
-                      "PPP Pizzeria vous a envoyé la demande. Acceptez-la dans votre application bancaire ou depuis le courriel.",
-                      "PPP Pizzeria te envió la solicitud. Acéptala en tu app bancaria o desde el correo.",
+                      "Déjeuner Montréal sent you the request. Accept it in your bank app or from the email.",
+                      "Déjeuner Montréal vous a envoyé la demande. Acceptez-la dans votre application bancaire ou depuis le courriel.",
+                      "Déjeuner Montréal te envió la solicitud. Acéptala en tu app bancaria o desde el correo.",
                     )
                   : t(
-                      "PPP Pizzeria is sending you an Interac e-Transfer request by email. Accept it in your bank app.",
-                      "PPP Pizzeria vous envoie une demande de virement Interac par courriel. Acceptez-la dans votre application bancaire.",
-                      "PPP Pizzeria te envía una solicitud de transferencia Interac por correo. Acéptala en tu app bancaria.",
+                      "Déjeuner Montréal is sending you an Interac e-Transfer request by email. Accept it in your bank app.",
+                      "Déjeuner Montréal vous envoie une demande de virement Interac par courriel. Acceptez-la dans votre application bancaire.",
+                      "Déjeuner Montréal te envía una solicitud de transferencia Interac por correo. Acéptala en tu app bancaria.",
                     )}
               </p>
               {order.interac.payUrl && (

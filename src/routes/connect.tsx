@@ -18,16 +18,17 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Find PPP Pizzeria Online | NDG Montréal" },
+      { title: "Find Déjeuner Montréal Online | NDG Montréal" },
       {
         name: "description",
         content:
-          "Order PPP Pizzeria in NDG direct, or on Uber Eats, DoorDash and Skip. Follow PPP on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Order Déjeuner Montréal in NDG direct, or on Uber Eats, DoorDash and Skip. Follow Déjeuner Montréal on Instagram, TikTok, Facebook and X, and find us on Google.",
       },
-      { property: "og:title", content: "Find PPP Pizzeria Online" },
+      { property: "og:title", content: "Find Déjeuner Montréal Online" },
       {
         property: "og:description",
-        content: "Every way to order, follow and reach PPP Pizzeria at 6280 Av. Somerled, NDG.",
+        content:
+          "Every way to order, follow and reach Déjeuner Montréal at 6280 Av. Somerled, NDG.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
@@ -47,13 +48,13 @@ function ConnectPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Find PPP", "Trouver PPP")}{" "}
+          {t("Find Déjeuner Montréal", "Trouver Déjeuner Montréal")}{" "}
           <span className="text-flame">{t("online", "en ligne")}</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order PPP Pizzeria in Notre-Dame-de-Grâce for pickup or delivery — direct with PPP, or on Uber Eats, DoorDash and Skip.",
-            "Commandez PPP Pizzeria à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec PPP, ou sur Uber Eats, DoorDash et Skip.",
+            "Order Déjeuner Montréal in Notre-Dame-de-Grâce for pickup or delivery — direct with Déjeuner Montréal, or on Uber Eats, DoorDash and Skip.",
+            "Commandez Déjeuner Montréal à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec Déjeuner Montréal, ou sur Uber Eats, DoorDash et Skip.",
           )}
         </p>
 
@@ -66,7 +67,7 @@ function ConnectPage() {
               to="/order"
               className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("PPP Direct", "PPP Direct")}
+              {t("Déjeuner Montréal Direct", "Déjeuner Montréal Direct")}
               <ArrowUpRight className="h-5 w-5" />
             </Link>
             {orderingChannels.map((c) => (
@@ -103,7 +104,7 @@ function ConnectPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit PPP Pizzeria on ${s.name}`}
+                  aria-label={`Visit Déjeuner Montréal on ${s.name}`}
                   className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
                 >
                   <s.Icon className="h-5 w-5 text-primary" />

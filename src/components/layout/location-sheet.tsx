@@ -11,7 +11,7 @@ import {
 
 /**
  * Grouped store selector: OPEN, COMING SOON and PAST LOCATIONS never share a
- * visual treatment. Only OPEN + PPP Direct stores expose an order path.
+ * visual treatment. Only OPEN + Déjeuner Montréal Direct stores expose an order path.
  */
 export function LocationSheet() {
   const { locationSheetOpen, closeLocationSheet, mode, setMode, t } = usePPP();
@@ -27,7 +27,9 @@ export function LocationSheet() {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl uppercase">{t("Your PPP", "Votre PPP")}</h2>
+            <h2 className="font-display text-2xl uppercase">
+              {t("Your Déjeuner Montréal", "Votre Déjeuner Montréal")}
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {t(
                 "Pick a restaurant and how you want your order.",

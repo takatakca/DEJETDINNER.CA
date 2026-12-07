@@ -21,8 +21,8 @@ export function LocationPreference({ className = "" }: { className?: string }) {
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
         {t(
-          "Pick the PPP kitchen you order from most. You can switch any time.",
-          "Choisissez la cuisine PPP où vous commandez le plus souvent. Vous pouvez changer en tout temps.",
+          "Pick the Déjeuner Montréal kitchen you order from most. You can switch any time.",
+          "Choisissez la cuisine Déjeuner Montréal où vous commandez le plus souvent. Vous pouvez changer en tout temps.",
         )}
       </p>
       <ul className="mt-3 grid gap-1.5">
