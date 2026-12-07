@@ -139,7 +139,7 @@ function ConnectPage() {
               ].map((d) => (
                 <li key={d.name}>
                   <a
-                    href={d.href}
+                    href={d.href ?? undefined}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
@@ -172,7 +172,7 @@ function ConnectPage() {
             </address>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               <a
-                href={externalPresence.discovery.google}
+                href={externalPresence.discovery.google ?? undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackSocialLink("google")}
@@ -190,7 +190,7 @@ function ConnectPage() {
                 {t("Get directions", "Itinéraire")}
               </a>
               <a
-                href={pppBusiness.google.reviewsUrl}
+                href={pppBusiness.google.reviewsUrl ?? undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 border border-border px-4 py-3 font-display text-lg uppercase leading-none hover:border-primary focus-ppp sm:col-span-2"
