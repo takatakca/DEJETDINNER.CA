@@ -86,6 +86,7 @@ export function tokenize(query: string) {
 export interface SearchContext {
   lang: Lang;
   locationId?: string | null;
+  itemIds?: ReadonlySet<string>;
 }
 
 export interface SearchResults {
@@ -211,10 +212,17 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
   }
 
   const available = menuItems.filter(
-    (i) => i.isAvailable && (!context.locationId || i.locationIds.includes(context.locationId)),
+    (i) =>
+      i.isAvailable &&
+      (!context.itemIds || context.itemIds.has(i.id)) &&
+      (!context.locationId || i.locationIds.includes(context.locationId)),
   );
 
-  const scoredCats = categories
+  const availableCategoryIds = new Set(available.map((item) => item.categoryId));
+  const availableCategories = categories.filter((category) =>
+    availableCategoryIds.has(category.id),
+  );
+  const scoredCats = availableCategories
     .map((c) => ({ c, s: scoreCategory(c, terms) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s);
@@ -242,7 +250,7 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
     terms,
     categories: resultCats,
     items: scoredItems.map((x) => x.i),
-    related: categories.filter((c) => relatedIds.has(c.id)),
+    related: availableCategories.filter((c) => relatedIds.has(c.id)),
     isEmpty: resultCats.length === 0 && scoredItems.length === 0,
   };
 }

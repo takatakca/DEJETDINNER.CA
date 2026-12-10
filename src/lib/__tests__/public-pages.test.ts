@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { isCallWarningPage } from "@/components/security/call-warning-pages";
+import { menuRepository } from "@/lib/menu-repository";
 import { locationJsonLd, openLocations } from "@/config/locations";
 
 describe("public restaurant pages", () => {
@@ -15,6 +16,19 @@ describe("public restaurant pages", () => {
       expect(Route.options.component).toBeDefined();
     } finally {
       vi.doUnmock("@/config/external-presence");
+    }
+  });
+
+  it("limits ordering and search suggestions to this restaurant’s available menu", () => {
+    const itemIds = new Set(menuRepository.getItems(null).map((item) => item.id));
+    const categoryIds = new Set(menuRepository.getCategories(null).map((category) => category.id));
+    for (const query of ["poutine", "burger", "pizza", "taco"]) {
+      const result = menuRepository.search({ query, language: "fr", locationId: null });
+      expect(result.items.every((item) => itemIds.has(item.id))).toBe(true);
+      expect(
+        [...result.categories, ...result.related].every((category) => categoryIds.has(category.id)),
+      ).toBe(true);
+      if (query === "poutine") expect(result.items.length).toBeGreaterThan(0);
     }
   });
 

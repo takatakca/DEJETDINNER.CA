@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Heart, Minus, Plus, X } from "lucide-react";
 import type { MenuItem } from "@/data/menu";
 import { usePPP } from "@/context/ppp-store";
@@ -34,6 +34,7 @@ export function ItemSheet({
   orderAlternative?: { note: string; href: string; label: string };
 }) {
   const { lang, t, addToCart, locationId, isFavourite, addFavourite, removeFavourite } = usePPP();
+  const noteId = useId();
   const [qty, setQty] = useState(1);
   const [notes, setNotes] = useState("");
   const [selections, setSelections] = useState<LineSelections>({});
@@ -203,10 +204,14 @@ export function ItemSheet({
             </div>
           )}
 
-          <label className="mt-6 block text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+          <label
+            htmlFor={noteId}
+            className="mt-6 block text-[0.65rem] font-bold uppercase tracking-[0.3em] text-muted-foreground"
+          >
             {t("Special instructions", "Instructions spéciales")}
           </label>
           <textarea
+            id={noteId}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}

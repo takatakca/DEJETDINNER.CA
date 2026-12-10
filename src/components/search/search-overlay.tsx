@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { useDialogKeyboard } from "@/lib/use-dialog-keyboard";
 import { Mic, MicOff, Search, X, Loader2, ArrowRight } from "lucide-react";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { usePPP } from "@/context/ppp-store";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { categories } from "@/data/menu";
-import { highlightParts, localizedDescription, localizedName, searchMenu } from "@/lib/search";
+import { menuRepository } from "@/lib/menu-repository";
+import { highlightParts, localizedDescription, localizedName } from "@/lib/search";
 import { track } from "@/lib/analytics";
 
 const CRAVINGS: Array<{ en: string; fr: string }> = [
@@ -41,6 +43,8 @@ export function SearchOverlay() {
     clearRecentSearches,
     t,
   } = usePPP();
+  const navigate = useNavigate();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -53,8 +57,7 @@ export function SearchOverlay() {
   useEffect(() => {
     if (searchOpen) {
       setQuery(searchSeed);
-      const id = window.setTimeout(() => inputRef.current?.focus(), 40);
-      return () => window.clearTimeout(id);
+      return;
     }
     voice.stop();
     voice.reset();
@@ -62,20 +65,13 @@ export function SearchOverlay() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOpen, searchSeed]);
 
-  useEffect(() => {
-    if (!searchOpen) return undefined;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeSearch();
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [searchOpen, closeSearch]);
+  useDialogKeyboard(searchOpen, closeSearch, dialogRef, inputRef);
 
-  const results = useMemo(() => searchMenu(query, { lang, locationId }), [query, lang, locationId]);
+  const categories = useMemo(() => menuRepository.getCategories(locationId), [locationId]);
+  const results = useMemo(
+    () => menuRepository.search({ query, language: lang, locationId }),
+    [query, lang, locationId],
+  );
   const hasQuery = query.trim().length > 0;
 
   if (!searchOpen) return null;
@@ -92,7 +88,13 @@ export function SearchOverlay() {
             : t("Tap the mic and say what you're craving", "Touchez le micro et dites votre envie");
 
   return (
-    <div className="dim-in fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur-xl">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("Menu search", "Recherche au menu", "Buscar en el menú")}
+      ref={dialogRef}
+      className="dim-in fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur-xl"
+    >
       <span aria-hidden className="night-grain pointer-events-none absolute inset-0 opacity-60" />
       <span
         aria-hidden
@@ -277,9 +279,11 @@ export function SearchOverlay() {
                     {results.categories.map((c) => (
                       <button
                         key={c.id}
-                        onClick={() =>
-                          track("search_category_selected", { categoryId: c.id, query })
-                        }
+                        onClick={() => {
+                          track("search_category_selected", { categoryId: c.id, query });
+                          closeSearch();
+                          void navigate({ to: "/order", search: { category: c.id } });
+                        }}
                         className="border border border-primary/60 bg-card px-4 py-2 text-sm font-semibold focus-ppp"
                       >
                         <Highlighted label={localizedName(c, lang)} terms={results.terms} />
@@ -305,6 +309,8 @@ export function SearchOverlay() {
                           onClick={() => {
                             addRecentSearch(query);
                             track("search_product_selected", { itemId: item.id, query });
+                            closeSearch();
+                            void navigate({ to: "/order", search: { item: item.id } });
                           }}
                           className="press-tap card-lift group flex w-full items-center gap-3 border border-border bg-card p-2 text-left transition-colors hover:border-primary focus-ppp"
                         >

@@ -1,6 +1,6 @@
 # État au 10 décembre 2026
 
-NON FINALISÉ. Le domaine canonique renvoie NXDOMAIN. Le serveur Node compilé, TypeScript et 284 tests locaux sont vérifiés. Quatorze tests dépendant de PostgreSQL ont été ignorés en local. Les résultats de la CI, les essais navigateur et les prochaines actions sont dans le [journal de la PR nº 1](https://github.com/takatakca/DEJETDINNER.CA/pull/1) et dans [la passation](AGENT_HANDOFF.md).
+NON FINALISÉ. Le domaine canonique renvoie NXDOMAIN. Le serveur Node compilé, TypeScript et 285 tests locaux sont vérifiés. Quatorze tests dépendant de PostgreSQL ont été ignorés en local. Les résultats de la CI, les essais navigateur et les prochaines actions sont dans le [journal de la PR nº 1](https://github.com/takatakca/DEJETDINNER.CA/pull/1) et dans [la passation](AGENT_HANDOFF.md).
 
 # État du projet (2026-12-09) — vérifié
 

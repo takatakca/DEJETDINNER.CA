@@ -159,7 +159,8 @@ export const staticMenuRepository: MenuRepository = {
     ),
   getLocations: () => staticLocations,
   getLocation: (locationId) => staticLocations.find((l) => l.id === locationId) ?? null,
-  search: ({ query, language, locationId }) => searchMenu(query, { lang: language, locationId }),
+  search: ({ query, language, locationId }) =>
+    searchMenu(query, { lang: language, locationId, itemIds: ownSiteIds }),
   findMenuItems: (input) => staticMenuRepository.search(input).items,
 };
 

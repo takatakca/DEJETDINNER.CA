@@ -68,7 +68,10 @@ function OrderPage() {
 
   /* Deep links: /order?item=… opens the item, /order?category=… jumps to it. */
   useEffect(() => {
-    if (search.category) setActiveCategory(search.category);
+    if (search.category) {
+      setActiveCategory(search.category);
+      setQuery("");
+    }
     if (search.q) setQuery(search.q);
     if (search.item) {
       const item = menuRepository.getItem(search.item);
@@ -150,8 +153,8 @@ function OrderPage() {
                 enterKeyHint="search"
                 aria-label={t("Search the menu", "Rechercher au menu")}
                 placeholder={t(
-                  "Search chicken, poutine, subs…",
-                  "Chercher poulet, poutine, sous-marins…",
+                  "Search burgers, poutine, fries…",
+                  "Rechercher burgers, poutines, frites…",
                 )}
                 className="h-12 min-w-0 flex-1 bg-transparent text-sm outline-none"
               />
