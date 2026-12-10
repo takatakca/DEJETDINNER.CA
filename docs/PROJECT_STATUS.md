@@ -4,7 +4,7 @@
 
 **Existe** : clone complet rebrandé, marque « dejeuner » par défaut, 2 cuisines (NDG, Saint-Léonard), menu limité aux plats Déjeuner (prix et photos Clover), offres, logo-texte, métadonnées/SEO/manifeste/pages légales sans PPP, tenant PostgreSQL par défaut `dejeunermontreal`, aucune publication sociale inventée.
 
-**Règle de prix** : le site affiche les prix Clover (prix en succursale). Les multiplicateurs ×1,20 (livraison) et ×1,15 (ramassage DoorDash) du fichier maître s'appliquent aux **marchés tiers** (Uber/DoorDash), pas à ce site : non implémentés ici. Suppléments DUO/TRIO/COMBO : portés par les groupes de modificateurs Clover, non vérifiables sans identifiants Clover.
+**Règle de prix** : le site affiche les prix Clover (prix en succursale). Les multiplicateurs ×1,20 (livraison) et ×1,15 (ramassage DoorDash) du fichier maître s'appliquent aux **marchés tiers** (Uber/DoorDash), pas à ce site : non implémentés ici. Suppléments DUO +2,50 $ / TRIO +5 $ / COMBO +7 $ : portés par les groupes de modificateurs Clover (données déjà synchronisées) et désormais verrouillés par un test (`src/lib/__tests__/supplements.test.ts`). Analyse concurrent : docs/COMPETITOR_ANALYSIS.md.
 
 **NON vérifié / non fonctionnel (dépend de Matt)** : domaine, déploiement Coolify, PostgreSQL de production, identifiants Clover LIVE (aucun paiement réel testé), vrai logo, vraies photos, liens Google/réseaux/livraison.
 

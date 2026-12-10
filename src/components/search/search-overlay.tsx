@@ -11,7 +11,6 @@ const CRAVINGS: Array<{ en: string; fr: string }> = [
   { en: "poutine", fr: "poutine" },
   { en: "burger", fr: "burger" },
   { en: "hot dog", fr: "hot-dog" },
-  { en: "combo under $16", fr: "combo à moins de 16 $" },
 ];
 
 function Highlighted({ label, terms }: { label: string; terms: string[] }) {

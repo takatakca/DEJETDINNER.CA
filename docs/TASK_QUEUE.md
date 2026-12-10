@@ -12,3 +12,7 @@
 ## Après déblocage
 - Déployer, puis vérifier la version en ligne et les fonctions serveur (commande test LIVE avec l'oui de Matt) avant de déclarer « déployé ».
 - Confirmer les suppléments DUO/TRIO/COMBO contre Clover.
+
+## Ajouts 2026-12-10
+- Matt : fiche allergènes réelle (pour une page /allergenes, atout de Chez Cora — voir docs/COMPETITOR_ANALYSIS.md).
+- Matt : confirmer que le supplément COMBO (+7 $) peut rester sur les frites, ou le retirer de Clover.
