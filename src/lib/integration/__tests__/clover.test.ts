@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cloverItemMap } from "@/config/clover-item-map";
 import { generatedItems } from "@/data/catalog.generated";
-import { menuItems } from "@/data/menu";
+import { isSideDish, menuItems } from "@/data/menu";
 import { cloverSlotFor, cloverSnapshot } from "@/data/clover/overlay";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import {
@@ -217,7 +217,12 @@ describe("site slot -> Clover item map", () => {
       expect(item.cloverItemId).toBe(clover.id);
       expect(item.price).toBe(clover.price / 100);
       expect(item.compareAtPrice).toBeNull();
-      expect(item.modifierGroups?.length).toBe(siteGroupsFor(cloverSnapshot, clover.id).length);
+      // Same groups as Clover, except the COMBO group is not offered on fries (a side; master v3).
+      const cloverGroups = siteGroupsFor(cloverSnapshot, clover.id);
+      const expectedGroups = isSideDish(item.id)
+        ? cloverGroups.filter((g) => !/^combo\b/i.test(g.labelFr))
+        : cloverGroups;
+      expect(item.modifierGroups?.length).toBe(expectedGroups.length);
       if (cloverPhotoIds.includes(clover.id)) {
         expect(item.image).toBe(`/menu/clover/${clover.id}-1200.webp`);
       }

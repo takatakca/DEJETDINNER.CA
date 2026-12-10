@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BRANDS, DEFAULT_BRAND_ID } from "@/config/brands";
 import { cloverItemMap } from "@/config/clover-item-map";
-import { menuItems } from "@/data/menu";
+import { isSideDish, menuItems } from "@/data/menu";
 
 /**
  * Menu master v3 (Matt): DUO +2,50 $ (breuvage only), TRIO +5 $, COMBO +7 $. These supplements come from the
@@ -49,6 +49,18 @@ describe("DUO / TRIO / COMBO supplements (master v3)", () => {
     const combos = groupsLike(/^combo\b/i);
     expect(combos.length).toBeGreaterThan(0);
     for (const { group } of combos) for (const c of group.choices) expect(c.priceDelta).toBe(7);
+  });
+
+  it("COMBO is offered on main dishes only, never on fries (a side)", () => {
+    const sides = ownItems.filter((i) => isSideDish(i.id));
+    expect(sides.length).toBeGreaterThan(0);
+    for (const i of sides) {
+      expect((i.modifierGroups ?? []).some((g) => /^combo\b/i.test(g.labelFr))).toBe(false);
+    }
+    const mainsWithCombo = ownItems.filter(
+      (i) => !isSideDish(i.id) && (i.modifierGroups ?? []).some((g) => /^combo\b/i.test(g.labelFr)),
+    );
+    expect(mainsWithCombo.length).toBeGreaterThan(0);
   });
 
   it("never shows a supplement without a price", () => {

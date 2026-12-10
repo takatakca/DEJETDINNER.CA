@@ -119,11 +119,25 @@ export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c
 const popularSet = new Set(mostOrderedItemIds);
 
 /**
+ * Menu master v3: the COMBO supplement (+7 $) is for main dishes only. Fries are a side, so their Clover
+ * "Combo — petite poutine + breuvage" group is not offered (the TRIO upgrade stays).
+ */
+export const isSideDish = (itemId: string): boolean => itemId.startsWith("frites-");
+
+/**
  * Every site item carries its Clover item's real price, options, photo and availability (`withClover`); the
  * names, categories and placement stay the site's own.
  */
 export const menuItems: MenuItem[] = generatedItems.map((generated) => {
-  const i = withClover(generated);
+  const withOptions = withClover(generated);
+  const i = isSideDish(withOptions.id)
+    ? {
+        ...withOptions,
+        modifierGroups: (withOptions.modifierGroups ?? []).filter(
+          (g) => !/^combo\b/i.test(g.labelFr),
+        ),
+      }
+    : withOptions;
   return {
     ...i,
     badges: [

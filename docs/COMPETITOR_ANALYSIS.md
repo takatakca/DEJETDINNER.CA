@@ -31,5 +31,5 @@ Concurrent choisi : **Chez Cora**, chaîne de déjeuners/dîners avec plusieurs 
 4. **Menu enfants, menus saisonniers, infolettre** : possibles plus tard, dépendent de contenu réel de Matt.
 5. **Dépasser Cora** (déjà vrai ici) : ouverture 11 h–23 h tous les jours, commande directe sans intermédiaire, trios/duos/combos à ajouter en un geste dans la fiche du plat.
 
-## Point à confirmer par Matt
-Le supplément COMBO apparaît aussi sur les frites (frites maison, frites sauce, frites Michigan), alors que la règle dit « plats principaux seulement ». Ces options viennent de Clover ; non modifié ici. À confirmer : les retirer des frites dans Clover, ou accepter.
+## Résolu le 2026-12-10
+Le supplément COMBO (+7 $) n'est plus offert sur les frites (un accompagnement) : règle « plats principaux seulement » appliquée dans `src/data/menu.ts` (`isSideDish`) et verrouillée par `src/lib/__tests__/supplements.test.ts`. Le TRIO reste offert sur les frites. Les données Clover ne sont pas modifiées : seule l'offre côté site change.

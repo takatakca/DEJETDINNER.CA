@@ -15,4 +15,4 @@
 
 ## Ajouts 2026-12-10
 - Matt : fiche allergènes réelle (pour une page /allergenes, atout de Chez Cora — voir docs/COMPETITOR_ANALYSIS.md).
-- Matt : confirmer que le supplément COMBO (+7 $) peut rester sur les frites, ou le retirer de Clover.
+- (fait 2026-12-10) COMBO retiré des frites côté site ; Matt peut aussi le retirer dans Clover pour aligner la caisse.

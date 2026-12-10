@@ -2,6 +2,8 @@
 
 Signé : Taktak.
 
+2026-12-10 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon), CI à confirmer | COMBO +7 $ retiré des frites (plats principaux seulement) + test | Matt : domaine, Coolify, PostgreSQL, Clover LIVE, logo/photos, allergènes, alerte fraude, CP Hochelaga
+
 2026-12-10 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon) | Analyse Chez Cora (docs/COMPETITOR_ANALYSIS.md) + test des suppléments DUO/TRIO/COMBO | Matt : domaine, Coolify, PostgreSQL, Clover LIVE, logo/photos, allergènes, alerte fraude, CP Hochelaga
 
 2026-12-09 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon), prêt à déployer côté code | tsc 0 erreur (lockfile bun), tests 275 verts, SEO/legal/tenant sans PPP | Matt : domaine, Coolify, PostgreSQL, Clover LIVE, logo/photos, alerte fraude, CP Hochelaga (docs/TASK_QUEUE.md)
