@@ -245,3 +245,31 @@ export function locationSocial(loc: RestaurantLocation) {
 }
 
 export const defaultLocation = restaurantLocations[0]!;
+
+/** The home and detail pages describe the same kitchen. */
+export function locationJsonLd(loc: RestaurantLocation) {
+  return {
+    "@type": "Restaurant",
+    name: loc.displayName,
+    telephone: loc.phone?.e164,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: loc.address,
+      addressLocality: loc.city,
+      addressRegion: loc.province,
+      postalCode: loc.postalCode ?? undefined,
+      addressCountry: "CA",
+    },
+    hasMap: loc.google.listingUrl ?? loc.google.directionsUrl ?? undefined,
+    openingHoursSpecification: loc.openingHours
+      ? Object.entries(loc.openingHours).flatMap(([day, intervals]) =>
+          intervals.map(({ opens, closes }) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: day.charAt(0).toUpperCase() + day.slice(1),
+            opens,
+            closes,
+          })),
+        )
+      : undefined,
+  };
+}

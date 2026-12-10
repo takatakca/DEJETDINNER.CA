@@ -17,7 +17,6 @@ const navItems: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.deals", href: "/offers" },
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
-  { key: "navigation.franchise", href: "#franchise" },
 ];
 
 const mobileRoutes = [
@@ -33,9 +32,7 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.deals", href: "/offers" },
   { key: "navigation.rewards", href: "/rewards" },
   { key: "navigation.locations", href: "/locations" },
-  { key: "navigation.careers", href: "#franchise" },
-  { key: "navigation.franchise", href: "#franchise" },
-  { key: "navigation.contact", href: "#locations" },
+  { key: "navigation.contact", href: "/contact" },
 ];
 
 export function PPPHeader() {
@@ -115,10 +112,10 @@ export function PPPHeader() {
             className="flex shrink-0 items-center gap-2 focus-ppp"
             aria-label={brand.name}
           >
-            <PPPLogo variant="header" />
-            <span className="hidden font-display text-lg uppercase leading-none tracking-wide sm:inline">
+            <PPPLogo variant="header" withWordmark={false} />
+            <span className="max-w-[6rem] font-display text-sm uppercase leading-none sm:max-w-none sm:text-lg">
               {brand.name}
-              <span className="block text-[0.55rem] tracking-[0.3em] text-muted-foreground">
+              <span className="hidden text-[0.55rem] tracking-[0.3em] text-muted-foreground sm:block">
                 {kitchenLabel}
               </span>
             </span>
@@ -258,9 +255,11 @@ export function PPPHeader() {
               </a>
             ))}
           </div>
-          <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("Order online", "Commander en ligne", "Pedir en línea")}
-          </p>
+          {orderingChannels.length > 0 && (
+            <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+              {t("Order online", "Commander en ligne", "Pedir en línea")}
+            </p>
+          )}
           <ul className="mt-2 grid grid-cols-3 gap-2">
             {orderingChannels.map((c) => (
               <li key={c.id}>
@@ -277,7 +276,7 @@ export function PPPHeader() {
               </li>
             ))}
           </ul>
-          {isPPP && (
+          {isPPP && pppSocials.length > 0 && (
             <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
               {t("Follow", "Suivre", "Síguenos")}
             </p>

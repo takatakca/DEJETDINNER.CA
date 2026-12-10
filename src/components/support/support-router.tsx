@@ -32,9 +32,12 @@ const CHANNELS: { id: Channel; labelEn: string; labelFr: string; icon: typeof St
     icon: Store,
   },
   { id: "phone", labelEn: "Called it in", labelFr: "Commandé par téléphone", icon: Phone },
-  { id: "uber_eats", labelEn: "Uber Eats", labelFr: "Uber Eats", icon: Package },
-  { id: "doordash", labelEn: "DoorDash", labelFr: "DoorDash", icon: Package },
-  { id: "skip", labelEn: "SkipTheDishes", labelFr: "SkipTheDishes", icon: Package },
+  ...orderingChannels.map((channel) => ({
+    id: channel.id,
+    labelEn: channel.name,
+    labelFr: channel.name,
+    icon: Package,
+  })),
   {
     id: "not_yet",
     labelEn: "Haven't ordered yet",
@@ -124,7 +127,9 @@ const THIRD_PARTY_ISSUES: {
  */
 export function SupportRouter() {
   const { t, setSupportContext, lastSupportChannel, lastSupportLocationId } = usePPP();
-  const [channel, setChannel] = useState<Channel | null>(lastSupportChannel ?? null);
+  const [channel, setChannel] = useState<Channel | null>(
+    CHANNELS.some((c) => c.id === lastSupportChannel) ? lastSupportChannel : null,
+  );
   const [issue, setIssue] = useState<Issue | "food" | "delivery" | null>(null);
   const [locSlug, setLocSlug] = useState<string>(
     (locationById(lastSupportLocationId ?? "")?.slug as string | undefined) ?? "ndg",

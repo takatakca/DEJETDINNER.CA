@@ -270,14 +270,14 @@ function PPPOwnFooter() {
             {location.neighborhood} · Montréal
           </span>
         </div>
-        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
-          Déjeuner Montréal
-        </p>
         <div className="mt-4 flex justify-start">
           <LanguageSwitcher variant="compact" />
         </div>
         <p className="border-t border-border py-5 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
-          © {new Date().getFullYear()} {pppBusiness.displayName}
+          © {new Date().getFullYear()} {pppBusiness.brandName}
+          <a className="ml-4 underline focus-ppp" href="/privacy.html">
+            {t("Privacy", "Confidentialité", "Privacidad")}
+          </a>
         </p>
       </div>
     </footer>

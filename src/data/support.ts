@@ -9,7 +9,6 @@
  * - This file only describes content. It never calls a backend or AI model.
  */
 
-import { orderingChannels } from "@/config/external-presence";
 import { comingSoonLocations, pastLocations, restaurantLocations } from "@/config/locations";
 
 export type FaqCategory =
@@ -53,13 +52,6 @@ export const faqCategories: { id: FaqCategory; labelEn: string; labelFr: string 
   { id: "careers", labelEn: "Careers", labelFr: "Carrières" },
   { id: "privacy", labelEn: "Privacy", labelFr: "Confidentialité" },
 ];
-
-const uberEats = orderingChannels.find((c) => c.id === "uber_eats")!;
-const doorDash = orderingChannels.find((c) => c.id === "doordash")!;
-const skip = orderingChannels.find((c) => c.id === "skip")!;
-
-const comingSoonNamesEn = comingSoonLocations.map((l) => l.neighborhood).join(", ") || "—";
-const comingSoonNamesFr = comingSoonNamesEn;
 
 export const faqEntries: FaqEntry[] = [
   // Ordering
@@ -211,26 +203,6 @@ export const faqEntries: FaqEntry[] = [
     tags: ["locations", "where", "address"],
   },
   {
-    id: "coming-soon",
-    category: "locations",
-    questionEn: "Which locations are coming soon?",
-    questionFr: "Quels emplacements ouvriront bientôt?",
-    answerEn: `New Déjeuner Montréal kitchens are planned for ${comingSoonNamesEn}. No opening dates are confirmed yet — check back on the Locations page for updates.`,
-    answerFr: `De nouvelles cuisines Déjeuner Montréal sont prévues à ${comingSoonNamesFr}. Aucune date d'ouverture n'est confirmée pour le moment — revenez consulter la page Emplacements pour les mises à jour.`,
-    tags: ["coming soon", "new location", "opening"],
-  },
-  {
-    id: "montreal-nord-closed",
-    category: "locations",
-    questionEn: "Is the Montréal-Nord location still open?",
-    questionFr: "L'emplacement de Montréal-Nord est-il toujours ouvert?",
-    answerEn:
-      "No, the original Montréal-Nord location is closed. Please order from an open Déjeuner Montréal kitchen instead — see the Locations page for current addresses and phone numbers.",
-    answerFr:
-      "Non, l'emplacement d'origine à Montréal-Nord est fermé. Veuillez commander auprès d'une cuisine Déjeuner Montréal ouverte — consultez la page Emplacements pour les adresses et numéros actuels.",
-    tags: ["montreal-nord", "montréal-nord", "closed", "old location"],
-  },
-  {
     id: "account-why",
     category: "account",
     questionEn: "Why should I create an account?",
@@ -374,10 +346,6 @@ export const faqEntries: FaqEntry[] = [
     tags: ["refund", "money back", "payment issue"],
   },
 ];
-
-export const uberEatsHelpUrl = uberEats.supportUrl;
-export const doorDashHelpUrl = doorDash.supportUrl;
-export const skipHelpUrl = skip.supportUrl;
 
 export function faqByCategory(category: FaqCategory) {
   return faqEntries.filter((f) => f.category === category);

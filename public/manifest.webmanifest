@@ -13,18 +13,29 @@
     "food",
     "shopping"
   ],
-  "icons": [],
+  "icons": [
+    {
+      "src": "/icons/dejeuner-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/dejeuner-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
   "shortcuts": [
     {
-      "name": "Order now",
+      "name": "Commander",
       "url": "/order"
     },
     {
-      "name": "Full menu",
+      "name": "Menu",
       "url": "/menu"
     },
     {
-      "name": "Deals",
+      "name": "Offres",
       "url": "/offers"
     }
   ]

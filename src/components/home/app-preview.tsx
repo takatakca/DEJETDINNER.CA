@@ -68,7 +68,7 @@ function PhoneChrome({
           <span
             key={tab.id}
             className={`flex flex-col items-center gap-0.5 py-1.5 text-[0.45rem] font-bold uppercase tracking-widest ${
-              active === tab.id ? "text-primary" : "text-muted-foreground"
+              active === tab.id ? "text-accent" : "text-muted-foreground"
             }`}
           >
             <tab.Icon className="h-3 w-3" />

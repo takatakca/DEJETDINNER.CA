@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { usePPP } from "@/context/ppp-store";
+import { isCallWarningPage } from "@/components/security/call-warning-pages";
 import { backendEnabled } from "@/lib/customer/repositories";
 
 const DISMISSED_KEY = "ppp.welcome.dismissed.v1";
@@ -55,6 +56,7 @@ export function useAcquisitionPopup() {
   const blocked =
     !backendEnabled ||
     isSuppressed(pathname) ||
+    isCallWarningPage(pathname) ||
     searchOpen ||
     locationSheetOpen ||
     orderSheetOpen ||

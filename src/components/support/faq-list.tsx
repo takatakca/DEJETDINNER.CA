@@ -36,6 +36,7 @@ export function FaqList() {
       <div className="mt-3 flex flex-wrap gap-1.5">
         <button
           type="button"
+          aria-pressed={category === "all"}
           onClick={() => setCategory("all")}
           className={`press-tap border px-3 py-1.5 font-display text-xs uppercase leading-none focus-ppp ${
             category === "all"
@@ -49,6 +50,7 @@ export function FaqList() {
           <button
             key={c.id}
             type="button"
+            aria-pressed={category === c.id}
             onClick={() => setCategory(c.id)}
             className={`press-tap border px-3 py-1.5 font-display text-xs uppercase leading-none focus-ppp ${
               category === c.id

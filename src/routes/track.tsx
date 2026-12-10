@@ -55,27 +55,6 @@ const statusLadder = [
   { key: "delivered", en: "Delivered", fr: "Livrée", icon: CheckCircle2 },
 ] as const;
 
-const marketplaceMeta: Record<
-  "uber_eats" | "doordash" | "skip",
-  { labelEn: string; labelFr: string; appUrl: string }
-> = {
-  uber_eats: {
-    labelEn: "Uber Eats",
-    labelFr: "Uber Eats",
-    appUrl: orderingChannels.find((c) => c.id === "uber_eats")!.trackingUrl,
-  },
-  doordash: {
-    labelEn: "DoorDash",
-    labelFr: "DoorDash",
-    appUrl: orderingChannels.find((c) => c.id === "doordash")!.trackingUrl,
-  },
-  skip: {
-    labelEn: "Skip the Dishes",
-    labelFr: "Skip the Dishes",
-    appUrl: orderingChannels.find((c) => c.id === "skip")!.trackingUrl,
-  },
-};
-
 function TrackPage() {
   const { t, lang } = usePPP();
   const location = useSelectedRestaurantLocation();
@@ -85,6 +64,8 @@ function TrackPage() {
   const [lookupTried, setLookupTried] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [foundOrder, setFoundOrder] = useState<OrderView | null>(null);
+
+  const marketplace = orderingChannels.find((channel) => channel.id === provider);
 
   function choose(p: Exclude<Provider, null>) {
     setProvider(p);
@@ -159,9 +140,11 @@ function TrackPage() {
                   fr: "Déjeuner Montréal Direct",
                 },
                 { key: "phone", en: "Phone", fr: "Téléphone" },
-                { key: "uber_eats", en: "Uber Eats", fr: "Uber Eats" },
-                { key: "doordash", en: "DoorDash", fr: "DoorDash" },
-                { key: "skip", en: "Skip", fr: "Skip" },
+                ...orderingChannels.map((channel) => ({
+                  key: channel.id,
+                  en: channel.name,
+                  fr: channel.name,
+                })),
               ] as const
             ).map((p) => (
               <button
@@ -198,6 +181,11 @@ function TrackPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   type="tel"
+                  aria-label={t(
+                    "Phone number used for the order",
+                    "Numéro utilisé pour la commande",
+                  )}
+                  autoComplete="tel"
                   placeholder={t(
                     "Phone number used for the order",
                     "Numéro utilisé pour la commande",
@@ -207,10 +195,15 @@ function TrackPage() {
                 <input
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
+                  aria-label={t("Order code", "Code de commande")}
                   placeholder={t("Order code", "Code de commande")}
                   className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
                 />
-                {lookupError && <p className="text-xs text-destructive">{lookupError}</p>}
+                {lookupError && (
+                  <p role="alert" className="text-xs text-foreground">
+                    {lookupError}
+                  </p>
+                )}
                 {lookupTried && !lookupError && !foundOrder && (
                   <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
                     {t(
@@ -276,40 +269,16 @@ function TrackPage() {
                   "Les commandes téléphoniques ne sont pas encore enregistrées en ligne chez Déjeuner Montréal. Pour une réponse en temps réel, veuillez appeler l'établissement directement.",
                 )}
               </p>
-              <form onSubmit={handleLookup} className="mt-5 grid max-w-md gap-3">
-                <input
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  type="tel"
-                  placeholder={t(
-                    "Phone number used for the order",
-                    "Numéro utilisé pour la commande",
-                  )}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                <input
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  placeholder={t("Order code", "Code de commande")}
-                  className="h-10 border border-border bg-background px-3 text-sm focus-ppp"
-                />
-                {lookupError && <p className="text-xs text-destructive">{lookupError}</p>}
-                {lookupTried && !lookupError && !foundOrder && (
-                  <p className="border border-border bg-card/50 p-3 text-xs text-muted-foreground">
-                    {t(
-                      "Thanks — phone order lookup isn't available yet, so we can't show a status here. Please call the location directly for an update.",
-                      "Merci — la consultation des commandes téléphoniques n'est pas encore disponible, nous ne pouvons donc pas afficher d'état ici. Veuillez appeler l'établissement directement pour un suivi.",
-                    )}
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  className="press-tap h-10 bg-primary font-display text-sm uppercase leading-none text-primary-foreground focus-ppp"
-                >
-                  {t("Check status", "Vérifier l'état")}
-                </button>
-              </form>
               <div className="mt-4 flex flex-wrap gap-2">
+                {location.phone && (
+                  <a
+                    href={`tel:${location.phone.e164}`}
+                    className="inline-flex items-center gap-2 border border-border px-4 py-2.5 focus-ppp"
+                  >
+                    <Phone className="h-4 w-4" />
+                    {location.phone.display}
+                  </a>
+                )}
                 <Link
                   to="/phone-order"
                   className="press-tap inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
@@ -322,29 +291,26 @@ function TrackPage() {
             </div>
           )}
 
-          {(provider === "uber_eats" || provider === "doordash" || provider === "skip") && (
+          {marketplace && (
             <div className="mt-8 border border-border p-5">
               <h2 className="font-display text-2xl uppercase leading-none">
                 {t("Tracked on ", "Suivie sur ")}
-                {marketplaceMeta[provider].labelEn}
+                {marketplace.name}
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  `Orders placed on ${marketplaceMeta[provider].labelEn} are tracked entirely in that app or on its website — Déjeuner Montréal does not have access to live status for marketplace orders.`,
-                  `Les commandes passées sur ${marketplaceMeta[provider].labelFr} sont suivies entièrement dans cette application ou sur son site — Déjeuner Montréal n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
+                  `Orders placed on ${marketplace.name} are tracked entirely in that app or on its website — Déjeuner Montréal does not have access to live status for marketplace orders.`,
+                  `Les commandes passées sur ${marketplace.name} sont suivies entièrement dans cette application ou sur son site — Déjeuner Montréal n'a pas accès à l'état en direct des commandes de plateformes tierces.`,
                 )}
               </p>
               <a
-                href={marketplaceMeta[provider].appUrl}
+                href={marketplace.trackingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackExternalOrder(provider, location.id, "/track")}
+                onClick={() => trackExternalOrder(marketplace.id, location.id, "/track")}
                 className="press-tap mt-5 inline-flex items-center gap-2 border border-border px-4 py-2.5 font-display text-sm uppercase leading-none hover:border-primary focus-ppp"
               >
-                {t(
-                  `Open ${marketplaceMeta[provider].labelEn} orders`,
-                  `Ouvrir les commandes ${marketplaceMeta[provider].labelFr}`,
-                )}
+                {t(`Open ${marketplace.name} orders`, `Ouvrir les commandes ${marketplace.name}`)}
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>

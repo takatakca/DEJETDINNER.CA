@@ -7,7 +7,14 @@ import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { canOrder, locationBySlug, locationSocial, restaurantLocations } from "@/config/locations";
+import {
+  canOrder,
+  locationJsonLd,
+  locationBySlug,
+  locationSocial,
+  restaurantLocations,
+} from "@/config/locations";
+import { LocationHours } from "@/components/layout/location-hours";
 import { orderingChannels } from "@/config/external-presence";
 import { canonicalUrl } from "@/config/site";
 
@@ -37,18 +44,7 @@ export const Route = createFileRoute("/locations/$slug")({
                 type: "application/ld+json",
                 children: JSON.stringify({
                   "@context": "https://schema.org",
-                  "@type": "Restaurant",
-                  name: loc.displayName,
-                  telephone: loc.phone?.e164 ?? undefined,
-                  address: {
-                    "@type": "PostalAddress",
-                    streetAddress: loc.address,
-                    addressLocality: loc.city,
-                    addressRegion: loc.province,
-                    postalCode: loc.postalCode ?? undefined,
-                    addressCountry: "CA",
-                  },
-                  hasMap: loc.google.listingUrl ?? loc.google.directionsUrl ?? undefined,
+                  ...locationJsonLd(loc),
                 }),
               },
             ]
@@ -99,7 +95,7 @@ function LocationDetailPage() {
                 ? "border-border text-muted-foreground"
                 : isComingSoon
                   ? "border-accent text-accent"
-                  : "border-primary text-primary"
+                  : "border-primary text-accent"
             }`}
           >
             {isClosed
@@ -166,13 +162,7 @@ function LocationDetailPage() {
               )}
             </address>
 
-            <p className="mt-4 text-sm text-muted-foreground">
-              {loc.statusNote ??
-                t(
-                  "Hours not confirmed for this location yet.",
-                  "Heures non confirmées pour cet emplacement.",
-                )}
-            </p>
+            <LocationHours location={loc} />
 
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {orderable ? (
@@ -203,7 +193,7 @@ function LocationDetailPage() {
               )}
             </div>
 
-            {!isClosed && marketplaces.length === 0 && (
+            {orderable && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
                 {t("Déjeuner Montréal Direct only", "Déjeuner Montréal Direct seulement")}
               </p>

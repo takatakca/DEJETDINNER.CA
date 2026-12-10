@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
+import { CallWarning } from "../components/security/call-warning";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider } from "../context/brand";
@@ -147,24 +148,24 @@ function pppHead() {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Déjeuner Montréal NDG | Trios, Burgers & Poutine" },
+      { title: "Déjeuner Montréal | NDG & Saint-Léonard" },
       {
         name: "description",
         content:
-          "Order Déjeuner Montréal (Notre-Dame-de-Grâce) for pickup or delivery. Trios, burgers, hot dogs, poutine, Déjeuner Montréal Rewards and gift cards.",
+          "Find burgers, hot dogs and poutine at Déjeuner Montréal in Notre-Dame-de-Grâce and Saint-Léonard.",
       },
       { name: "author", content: "Déjeuner Montréal" },
-      { property: "og:title", content: "Déjeuner Montréal NDG | Trios, Burgers & Poutine" },
+      { property: "og:title", content: "Déjeuner Montréal | NDG & Saint-Léonard" },
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn Déjeuner Montréal Rewards.",
+          "Explore the Déjeuner Montréal menu and find our kitchens in NDG and Saint-Léonard.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "Déjeuner Montréal NDG" },
+      { name: "apple-mobile-web-app-title", content: "Déjeuner Montréal" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [
@@ -179,7 +180,7 @@ function pppHead() {
         href: appCss,
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/icons/ppp-512.png" },
+      { rel: "apple-touch-icon", href: "/icons/dejeuner-180.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   };
@@ -213,7 +214,12 @@ function RootComponent() {
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
             {/* Déjeuner Montréal's own sign-up offer: only on Déjeuner Montréal's domain. */}
-            {(brandId ?? "dejeuner") === "dejeuner" && <AcquisitionPopup />}
+            {(brandId ?? "dejeuner") === "dejeuner" && (
+              <>
+                <CallWarning />
+                <AcquisitionPopup />
+              </>
+            )}
           </CustomerSessionProvider>
         </PPPProvider>
       </BrandProvider>

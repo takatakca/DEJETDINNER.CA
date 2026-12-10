@@ -17,13 +17,12 @@ export const Route = createFileRoute("/locations/")({
       {
         name: "description",
         content:
-          "Every Déjeuner Montréal location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Find Déjeuner Montréal in Notre-Dame-de-Grâce and Saint-Léonard. Get addresses, phone numbers and directions for both kitchens.",
       },
       { property: "og:title", content: "Déjeuner Montréal Locations" },
       {
         property: "og:description",
-        content:
-          "Find an open Déjeuner Montréal, see what's coming soon, and read our location history.",
+        content: "Addresses and directions for Déjeuner Montréal in NDG and Saint-Léonard.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },
@@ -44,17 +43,10 @@ function LocationsPage() {
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
           {t("Our locations", "Nos emplacements")}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-          {t(
-            `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
-            `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
-          )}
-        </p>
-
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Our kitchens", "Nos cuisines", "Nuestras cocinas")}
           locations={openLocations}
-          badgeClass="border-primary text-primary"
+          badgeClass="border-primary text-accent"
         />
         <Section
           title={t("Coming soon", "Bientôt ouvert")}

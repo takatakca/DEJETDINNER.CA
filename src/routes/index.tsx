@@ -23,7 +23,7 @@ import { LocationStrip } from "@/components/home/location-strip";
 import { PromoTicker } from "@/components/marketing/promo-ticker";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
-import { businessJsonLd, pppBusiness } from "@/config/business";
+import { openLocations, locationJsonLd } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 import { useBrand } from "@/context/brand";
 import { currentBrand, currentOrigin } from "@/lib/brand/current";
@@ -63,24 +63,32 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "Déjeuner Montréal | Trios, Burgers & Poutine in NDG" },
+      { title: "Déjeuner Montréal | NDG & Saint-Léonard" },
       {
         name: "description",
         content:
-          "Order pickup or delivery from Déjeuner Montréal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Trios, burgers, hot dogs, fries, poutine and combo deals.",
+          "Explore our burgers, hot dogs, fries and poutines. Find the Déjeuner Montréal menu, addresses and directions for NDG and Saint-Léonard.",
       },
-      { property: "og:title", content: "Déjeuner Montréal NDG | Trios · Burgers · Poutine" },
+      { property: "og:title", content: "Déjeuner Montréal | NDG & Saint-Léonard" },
       {
         property: "og:description",
         content:
-          "Voice and text food search, pickup or delivery, combos and Déjeuner Montréal Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Burgers, hot dogs and poutines in Notre-Dame-de-Grâce and Saint-Léonard. Browse the menu and find your kitchen.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonicalUrl("/") },
     ],
     links: [{ rel: "canonical", href: canonicalUrl("/") }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd()) }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": openLocations.map(locationJsonLd),
+        }),
+      },
+    ],
   };
 }
 
