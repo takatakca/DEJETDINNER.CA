@@ -1,17 +1,11 @@
-# Déjeuner Montréal
+# Déjeuner Montréal — dejeunermontreal.ca (domaine non acheté)
 
-**Déjeuner Montréal** — une des 18 franchises de restaurants du groupe. Voir [COMPANY-INFORMATION.md](COMPANY-INFORMATION.md) pour l'information complète de la compagnie et la liste des 18 franchises.
+Site de commande de **Déjeuner Montréal** : copie conforme de la base de code `takatakca/pppmtl` (TanStack Start, Clover, PostgreSQL sur Coolify), avec le nom, le logo-texte, les textes, le menu et les données de cette marque. Information d'entreprise : [COMPANY-INFORMATION.md](COMPANY-INFORMATION.md) (fichier maître v3).
 
-| Élément | Information |
-|---|---|
-| Marque | Déjeuner Montréal |
-| Domaine | dejeunermontreal.ca (à commander — pas encore acheté) |
-| Courriel de marque | ooeufdejeuner@gmail.com |
-| Téléphone | +1 450-999-4999 |
-| Heures | 11:00 – 23:00, tous les jours |
-| NDG | 6280 av. Somerled, Montréal QC H3X 2B6 |
-| Saint-Léonard | 5839 rue Jean-Talon E, Montréal QC H1S 1M4 |
-| Hochelaga | 3583 rue Sainte-Catherine E, Montréal QC H1W 3E4 |
-| Nom public | Groupe TAKATAK |
+**Données** : 450-999-4999 · NDG 6280 Av. Somerled (H3X 2B6) · Saint-Léonard 5839 Rue Jean-Talon E (H1S 1M4) · 11 h–23 h tous les jours · prix v3 · « breuvage ». Hochelaga non publié.
 
-> Information légale : Quadro Holdings Ltée, NEQ 1176760537.
+**Pages** : accueil, menu, /offers, /rewards, commande/paiement, suivi, compte, cartes-cadeaux, contact/support, à propos.
+
+**Commandes** : `bun install`, `npx vitest run`, `npx tsc --noEmit -p .`, `npx vite build`.
+
+Voir `docs/AGENT_HANDOFF.md` (état vérifié et blocages) et `AGENTS.md` (règles). Signé Taktak.
