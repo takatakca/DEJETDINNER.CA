@@ -33,7 +33,7 @@ export const Route = createFileRoute("/order")({
       {
         name: "description",
         content:
-          "Build your Déjeuner Montréal order from the Notre-Dame-de-Grâce menu: fried chicken, trios, poutine, subs, pitas and pizza. Pickup or delivery from 6280 Av. Somerled.",
+          "Build your Déjeuner Montréal order from the Notre-Dame-de-Grâce menu: trios, burgers, hot dogs, fries and poutine. Pickup or delivery from 6280 Av. Somerled.",
       },
       { property: "og:title", content: "Order Online | Déjeuner Montréal NDG" },
       {

@@ -9,10 +9,8 @@ import { track } from "@/lib/analytics";
 
 const CRAVINGS: Array<{ en: string; fr: string }> = [
   { en: "poutine", fr: "poutine" },
-  { en: "chicken", fr: "poulet" },
-  { en: "pizza", fr: "pizza" },
   { en: "burger", fr: "burger" },
-  { en: "shawarma", fr: "shawarma" },
+  { en: "hot dog", fr: "hot-dog" },
   { en: "combo under $16", fr: "combo à moins de 16 $" },
 ];
 
@@ -262,8 +260,8 @@ export function SearchOverlay() {
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
-                  "Try a food word like poutine, taouk or pizza.",
-                  "Essayez un mot comme poutine, taouk ou pizza.",
+                  "Try a food word like poutine, burger or trio.",
+                  "Essayez un mot comme poutine, burger ou trio.",
                 )}
               </p>
             </div>

@@ -1,32 +1,19 @@
 {
-  "name": "PPP Pizzeria Montreal",
-  "short_name": "PPP Pizzeria",
-  "description": "Order chicken, pizza and poutine from PPP Pizzeria Montreal, Notre-Dame-de-Grâce.",
+  "name": "Déjeuner Montréal",
+  "short_name": "Déjeuner Montréal",
+  "description": "Commandez chez Déjeuner Montréal (NDG et Saint-Léonard), ramassage ou livraison.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
-  "lang": "en-CA",
+  "lang": "fr-CA",
   "categories": [
     "food",
     "shopping"
   ],
-  "icons": [
-    {
-      "src": "/icons/ppp-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icons/ppp-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
+  "icons": [],
   "shortcuts": [
     {
       "name": "Order now",

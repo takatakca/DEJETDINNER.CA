@@ -20,11 +20,11 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
-      { title: "Full Menu — Déjeuner Montréal NDG | Chicken, Pizza, Poutine" },
+      { title: "Full Menu — Déjeuner Montréal NDG | Trios, Burgers, Poutine" },
       {
         name: "description",
         content:
-          "Browse every Déjeuner Montréal NDG category in one clean grid: fried chicken, trios, pizza, subs, poutine, pita plates, mexicain, desserts and drinks.",
+          "Browse every Déjeuner Montréal NDG category in one clean grid: trios, burgers, hot dogs, fries and poutine.",
       },
       { property: "og:title", content: "Full Menu — Déjeuner Montréal NDG" },
       {

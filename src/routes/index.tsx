@@ -63,13 +63,13 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "Déjeuner Montréal | Pizza, Chicken & Poutine in NDG" },
+      { title: "Déjeuner Montréal | Trios, Burgers & Poutine in NDG" },
       {
         name: "description",
         content:
-          "Order pickup or delivery from Déjeuner Montréal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
+          "Order pickup or delivery from Déjeuner Montréal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Trios, burgers, hot dogs, fries, poutine and combo deals.",
       },
-      { property: "og:title", content: "Déjeuner Montréal NDG | Poulet · Pizza · Poutine" },
+      { property: "og:title", content: "Déjeuner Montréal NDG | Trios · Burgers · Poutine" },
       {
         property: "og:description",
         content:

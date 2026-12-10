@@ -1,10 +1,14 @@
-# File des tâches
+# File des tâches — ce qui est BLOQUÉ (Matt doit fournir)
 
-1. Matt : acheter dejeunermontreal.ca ; indiquer la cible Coolify ; fournir les identifiants Clover LIVE (jamais dans le dépôt).
-2. Matt : fournir le logo réel et les photos réelles ; confirmer l'ordre/cas des plats vedettes.
-3. Matt : confirmer le code postal Hochelaga (H1W 2E6 selon le maître) — non publié de toute façon.
-4. Fournir le texte de l'alerte fraude « appel en cours » (non retrouvé, non inventé).
-5. Vérifier les règles Clover DUO +2,50 $ / TRIO +5 $ / COMBO +7 $ et les multiplicateurs ×1,20 livraison / ×1,15 ramassage contre les prix Clover réels (non vérifié) ; ajouter un test.
-6. Reprendre la baisse des 48 erreurs `tsc` héritées (inputValidator).
-7. Analyse concurrent : sites testés inaccessibles (voir WORKLOG) ; à refaire avec une URL fournie par Matt.
-8. Déployer, puis vérifier la version en ligne et les fonctions serveur avant de déclarer « déployé ».
+1. Domaine dejeunermontreal.ca : achat (geste de Matt seulement).
+2. Cible Coolify (serveur/projet) et PostgreSQL de production (rôle ppp_app, voir docs/DB_ROLLOUT.md).
+3. Identifiants Clover LIVE (merchant, jetons) et variables de docs/DEPLOYMENT.md — jamais dans le dépôt.
+4. Vrai logo (SVG/PNG) et vraies photos des plats et des cuisines.
+5. Texte exact de l'alerte fraude « appel en cours ».
+6. Code postal Hochelaga (H1W 2E6 selon le maître) — non publié de toute façon.
+7. Liens réels : fiche Google, réseaux sociaux, apps de livraison (aujourd'hui masqués).
+8. Une URL de concurrent direct pour l'analyse (les 3 sites tentés étaient inaccessibles).
+
+## Après déblocage
+- Déployer, puis vérifier la version en ligne et les fonctions serveur (commande test LIVE avec l'oui de Matt) avant de déclarer « déployé ».
+- Confirmer les suppléments DUO/TRIO/COMBO contre Clover.

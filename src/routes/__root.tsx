@@ -147,14 +147,14 @@ function pppHead() {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Déjeuner Montréal NDG | Poulet, Pizza & Poutine" },
+      { title: "Déjeuner Montréal NDG | Trios, Burgers & Poutine" },
       {
         name: "description",
         content:
-          "Order Déjeuner Montréal (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, Déjeuner Montréal Rewards and gift cards.",
+          "Order Déjeuner Montréal (Notre-Dame-de-Grâce) for pickup or delivery. Trios, burgers, hot dogs, poutine, Déjeuner Montréal Rewards and gift cards.",
       },
       { name: "author", content: "Déjeuner Montréal" },
-      { property: "og:title", content: "Déjeuner Montréal NDG | Poulet, Pizza & Poutine" },
+      { property: "og:title", content: "Déjeuner Montréal NDG | Trios, Burgers & Poutine" },
       {
         property: "og:description",
         content:
