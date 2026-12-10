@@ -2,7 +2,7 @@
 
 Signé : Taktak.
 
-2026-12-10 | Codex | claude/site-statique-dejeuner-montreal → PR #1 | NON FINALISÉ | Reprise au SHA 7d3c91a. FAQ, soutien, suivi, alerte antifraude, référencement des deux succursales et icônes corrigés. La recherche du panier et la recherche globale sont désormais limitées aux plats disponibles de la marque. Build Node, TypeScript et 285 tests réussis. Domaine canonique NXDOMAIN et cible de déploiement en attente. Passation dans docs/AGENT_HANDOFF.md et dans la discussion de la PR nº 1.
+2026-12-10 | Codex | claude/site-statique-dejeuner-montreal → PR #1 | NON FINALISÉ | Reprise au SHA 7d3c91a. FAQ, soutien, suivi, alerte antifraude, référencement des deux succursales et icônes corrigés. La recherche du panier et la recherche globale sont désormais limitées aux plats disponibles de la marque. Build Node, TypeScript et 285 tests réussis. Domaine canonique NXDOMAIN et cible de déploiement en attente. Les formulaires d’infolettre inactifs et les liens de répertoires sans adresse ont été retirés. Contrastes corrigés sur les pages de commande et d’aide. Passation dans docs/AGENT_HANDOFF.md et dans la discussion de la PR nº 1.
 
 2026-12-10 | Claude | claude/site-statique-dejeuner-montreal → PR #1 | PR #1 (brouillon), CI à confirmer | COMBO +7 $ retiré des frites (plats principaux seulement) + test | Matt : domaine, Coolify, PostgreSQL, Clover LIVE, logo/photos, allergènes, alerte fraude, CP Hochelaga
 
