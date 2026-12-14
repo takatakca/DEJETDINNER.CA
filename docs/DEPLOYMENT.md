@@ -1,3 +1,29 @@
+# Déjeuner Montréal — garde de publication LIVE
+
+## Relève du 13 décembre 2026 (20 h 28 HNE)
+
+**NO-GO : production non certifiée.** Le bloc historique PPPMTL conservé plus bas n'est PAS une procédure opératoire applicable telle quelle à Déjeuner Montréal. Ne jamais réutiliser la ressource Coolify, le marchand, les domaines ou le tenant de PPPMTL/BMBD sans correspondance de marque explicitement validée.
+
+- Dépôt `takatakca/DEJETDINNER.CA` ; PR #1 ouverte en brouillon. Candidat applicatif `683f07ea3d32a43a25761dd45f3e1673aea4ff2a`, CI 48659818414 success 2/2 ; base main `a96e4ba269dcf25e62f5ae92e88fefe5c7b5d239`. Le fichier `.github/workflows/deploy-coolify.yml` décrit dans l'historique PPPMTL est absent sur ce candidat (GitHub 404). Ne pas activer une intégration PPP par imitation.
+- Domaine canonique documenté non acheté : `dejeunermontreal.ca` ; propriété et zone à confirmer. `www.dejeunermontreal.ca`, `dejeuner.ooeuf.ca`, `dejetdinner.ca` et `dejeunermontreal.on2go.ca` ne sont pas interchangeables. Les notes BMBD décrivent ce dernier comme alias du service multi-marques ; cela ne prouve pas le déploiement de la PR dédiée.
+- Contrôle GET public 20:28 HNE : curl exit 6 / HTTP 000 sur les cinq hôtes ; dns.google échoue aussi à la résolution dans le runtime. Lecteur web incapable d'ouvrir les cinq accueils, ni /healthz, /menu, /api/mobile/v1/catalog, /api/public/clover-menu, /terms de l'alias. Pas de HTTP, TLS, titre ou SHA public frais. NXDOMAIN du 10 décembre est historique, non reconfirmé par DNS autoritatif. Firecrawl : « Insufficient credits for this connected-app request », retour 2026-12-14T15:05:12.807Z (10:05:12.807 HNE). Navigateur : « Browser access requires the originating browser context. Open ChatGPT in the browser with the connected extension and try again. »
+- Contrat du code dédié GET /healthz : `status=ok, service=dejeunermontreal, commit=<SHA complet>` (lire src/routes/healthz.ts). Un HTTP 200 portant service=bmbd/pppmtl ne certifie pas ce candidat.
+
+### Préconditions de publication
+1. Matt confirme la propriété du domaine et choisit la cible dédiée ou l'alias ON2GO partagé. Opérateur : lire UUID Coolify, serveur/projet, dépôt, branche, domaines attachés, image/SHA actifs, logs, volumes, sauvegarde et cible de restauration isolée. Aucune modification sans autorisation. Ne pas utiliser les UUID historiques des autres restaurants.
+2. Cible dédiée approuvée : build Nitro Node sur port 3000 depuis bun.lock ; PUBLIC_SITE_URL = domaine approuvé ; tenant serveur dejeunermontreal dérivé de l'entitlement TAKATAK ; PostgreSQL 15+, rôle limité, migrations 0001–0004 et preuve RLS/persistance. Opérateur vérifie seulement présence/configuration des variables Clover/DB/TAKATAK, sans divulguer leurs valeurs. Un seul mécanisme de publication autorisé. Préserver DNS mail et inntime.ca.
+3. Après autorisation : exact SHA de release CI vert, preuve DNS/TLS et healthz, /, /menu, /order, /offers, /rewards, /terms, catalogue mobile, flux Clover ; parité menu/prix/suppléments et aucune fuite d'autre marque. Si architecture partagée, prouver plutôt SHA BMBD approuvé + résolution de marque et périmètre marchand correspondant ; ne pas annoncer le SHA du dépôt dédié comme servi.
+4. Vérifier FR/EN/ES, les deux cuisines NDG et Saint-Léonard, 11 h–23 h, Hochelaga non publié ; logo/photos réels, allergènes et liens marchands validés. Garder commande/paiement désactivés avant PostgreSQL durable et restauration, marchand Clover exact, webhook signé, idempotence, remboursement, impression unique et reçu prouvés. Toute transaction, impression ou envoi réel exige une autorisation séparée. Jamais de mode test de production. Retour arrière : image immuable antérieure autorisée, sans reset ni force-push.
+
+### Comparatif supplémentaire — Allô mon Coco
+Sources publiques : https://allomoncoco.com/foire-aux-questions/ et https://allomoncoco.com/locations/allo-mon-coco-bonsoir-mon-coco-vieux-montreal/ . Fiches locales avec adresse, horaires et commande ; menus enfants/bien-être ; données nutritionnelles/allergènes. Priorité : menu réellement disponible par cuisine, fiche allergènes vérifiée, CTA direct, suppléments DUO/TRIO/COMBO conformes Clover. Horaires jusqu'à 23 h comme différenciation potentielle à vérifier. Ne rien inventer (prix, photos, disponibilité ou allergènes).
+
+Journal Drive : https://docs.google.com/document/d/1wZsXpyaKbfJZX8smuT4coTVypQUIgdCbIlqOn32mZZQ/edit ; PR : https://github.com/takatakca/DEJETDINNER.CA/pull/1 . Aucun achat, paiement, mail, commande, fusion, déploiement ou changement DNS réalisé.
+
+---
+
+## Historique hérité de PPPMTL — référence technique uniquement
+
 > **Hérité de pppmtl.** Les noms « PPP » et pppmtl.com y désignent la base de code d'origine ; pour Déjeuner Montréal les valeurs réelles (domaine dejeunermontreal.ca non acheté, cible Coolify, identifiants Clover LIVE) restent à fournir par Matt. Aucun secret n'est stocké ici.
 
 # PPPMTL — deployment and verification
