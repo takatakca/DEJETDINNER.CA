@@ -1,0 +1,42 @@
+{
+  "name": "Déjeuner Montréal",
+  "short_name": "Déjeuner Montréal",
+  "description": "Commandez chez Déjeuner Montréal (NDG et Saint-Léonard), ramassage ou livraison.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "fr-CA",
+  "categories": [
+    "food",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/icons/dejeuner-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/dejeuner-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Commander",
+      "url": "/order"
+    },
+    {
+      "name": "Menu",
+      "url": "/menu"
+    },
+    {
+      "name": "Offres",
+      "url": "/offers"
+    }
+  ]
+}
