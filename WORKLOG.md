@@ -1,3 +1,5 @@
+2026-12-20 | Codex | clone-pppmtl-2026-12-14 → PR #2 | brouillon | Annuaire public de 67 centres intégré au site Déjeuner de #1 avec compte 5 en attente | CI de l’arbre exact à suivre.
+
 # WORKLOG — Déjeuner Montréal (DEJETDINNER.CA)
 
 Signé : Taktak.
