@@ -2,42 +2,68 @@
 """Clone pppmtl (exact site tree) into a brand repo, BMBD recipe.
 Usage: apply_clone.py --src <pppmtl> --bmbd <BMBD.CA> --target <repo>
   --brand-id pipita --repo PIPITA.CA --brand-name "Pi Pita"
-  [--domain dejeunermontreal.ca] --locations <sanitized locations-72.json>
+  [--domain dejeunermontreal.ca] --locations <sanitized locations-72.json> [--check-only]
 Exclusions (documented in docs/CLONE-PPPMTL-2026-12-14.md):
   QUADRO-HOLDINGS/ (invoices .eml, not site code; BMBD recipe excludes it),
   mobile/ + ppp-only workflows (deploy/diagnostic/proof/format/mobile).
 Preserves target README.md + COMPANY-INFORMATION.md byte-identical.
 """
-import argparse, json, os, re, shutil, sys
+import argparse, json, os, re, shutil, tempfile
+from pathlib import Path
 
 p = argparse.ArgumentParser()
 for a in ("src", "bmbd", "target", "brand-id", "repo", "brand-name", "locations"):
     p.add_argument("--" + a, required=True)
 p.add_argument("--domain", default="")
+p.add_argument("--check-only", action="store_true", help="Build and validate without updating the target")
 args = p.parse_args()
-SRC, BMBD, TGT = args.src, args.bmbd, args.target
+SRC, BMBD = Path(args.src).resolve(), Path(args.bmbd).resolve()
+target = Path(args.target).resolve()
 BID, REPO, BNAME = args.brand_id, args.repo, args.brand_name
+
+for source in (SRC, BMBD):
+    if not source.is_dir() or source.is_relative_to(target) or target.is_relative_to(source):
+        p.error("sources must be existing directories outside the target")
+if not target.is_dir():
+    p.error("target must be an existing directory")
 
 preserved = {}
 for name in ("README.md", "COMPANY-INFORMATION.md"):
-    path = os.path.join(TGT, name)
-    assert os.path.isfile(path), f"missing preserved {name}"
-    preserved[name] = open(path, "rb").read()
+    path = target / name
+    assert path.is_file(), f"missing preserved {name}"
+    preserved[name] = path.read_bytes()
 
-# Wipe target working tree except .git and bootstrap payload.
-for entry in os.listdir(TGT):
-    if entry in (".git", ".clone-bootstrap"):
-        continue
-    path = os.path.join(TGT, entry)
-    if entry == ".github":
-        # keep only the bootstrap workflow, removed again below
-        for root, dirs, files in os.walk(path):
-            for f in files:
-                fp = os.path.join(root, f)
-                if f != "clone-bootstrap.yml":
-                    os.remove(fp)
-        continue
-    shutil.rmtree(path) if os.path.isdir(path) else os.remove(path)
+# Validate the complete candidate in a sibling directory before replacing any files.
+staging = tempfile.TemporaryDirectory(prefix=".clone-stage-", dir=target.parent)
+TGT = Path(staging.name)
+
+
+def publish_candidate(candidate, destination):
+    backup = Path(tempfile.mkdtemp(prefix=".clone-backup-", dir=destination.parent))
+    saved = []
+    installed = []
+    try:
+        for entry in list(destination.iterdir()):
+            if entry.name == ".git":
+                continue
+            entry.rename(backup / entry.name)
+            saved.append(entry.name)
+        for entry in list(candidate.iterdir()):
+            entry.rename(destination / entry.name)
+            installed.append(entry.name)
+    except OSError:
+        # Keep the backup available if any rollback operation itself fails.
+        try:
+            for name in reversed(installed):
+                (destination / name).rename(candidate / name)
+            for name in reversed(saved):
+                (backup / name).rename(destination / name)
+            backup.rmdir()
+        except OSError as rollback_error:
+            raise RuntimeError(f"Incomplete rollback; backup kept at {backup}") from rollback_error
+        raise
+    shutil.rmtree(backup)
+
 
 EXCLUDE_DIRS = {"QUADRO-HOLDINGS", "mobile", ".git"}
 KEEP_WORKFLOWS = {"ci.yml"}
@@ -50,6 +76,8 @@ for root, dirs, files in os.walk(SRC):
         continue
     for f in files:
         r = os.path.join(rel, f) if rel != "." else f
+        if f == ".git":
+            continue
         if r.startswith(".github/workflows/") and f not in KEEP_WORKFLOWS:
             continue
         dst = os.path.join(TGT, r)
@@ -58,23 +86,23 @@ for root, dirs, files in os.walk(SRC):
         copied += 1
 
 for name, data in preserved.items():
-    open(os.path.join(TGT, name), "wb").write(data)
+    (TGT / name).write_bytes(data)
 
 def edit(rel, fn):
-    path = os.path.join(TGT, rel)
-    s = open(path, encoding="utf-8").read()
+    path = TGT / rel
+    s = path.read_text(encoding="utf-8")
     s2 = fn(s)
     assert s2 != s, f"no change in {rel}"
-    open(path, "w", encoding="utf-8").write(s2)
+    path.write_text(s2, encoding="utf-8")
 
 # Dockerfile + .dockerignore from BMBD recipe, pointed at this repo.
-docker = open(os.path.join(BMBD, "Dockerfile"), encoding="utf-8").read()
+docker = (BMBD / "Dockerfile").read_text(encoding="utf-8")
 docker = docker.replace("https://github.com/takatakca/BMBD.CA.git",
                         f"https://github.com/takatakca/{REPO}.git")
 docker = docker.replace("# BMBD — image Docker", f"# {REPO} ({BNAME}) — image Docker")
 docker = docker.replace("printf 'BMBD source commit:", f"printf '{REPO} source commit:")
 assert REPO in docker and "BMBD.CA.git" not in docker
-open(os.path.join(TGT, "Dockerfile"), "w", encoding="utf-8").write(docker)
+(TGT / "Dockerfile").write_text(docker, encoding="utf-8")
 shutil.copy2(os.path.join(BMBD, ".dockerignore"), os.path.join(TGT, ".dockerignore"))
 
 # CI: drop mobile steps (mobile/ excluded, BMBD recipe).
@@ -121,13 +149,22 @@ def fix_brands_test(s):
 edit("src/lib/brand/__tests__/brands.test.ts", fix_brands_test)
 
 # 72 locations: sanitized data + typed config + page section + test.
-loc = json.load(open(args.locations, encoding="utf-8"))
+loc = json.loads(Path(args.locations).read_text(encoding="utf-8"))
 assert loc["meta"]["counts"] == {"total": 72, "confirmed": 67, "pending": 5}
-assert all("address" not in x for x in loc["locations"] if x["status"] == "pending")
+rows = loc["locations"]
+common = {"id", "region", "name", "status"}
+address = {"address", "city", "province", "postal_code"}
+assert len(rows) == len({row["id"] for row in rows}) == 72
+assert sum(row["status"] == "confirmed" for row in rows) == 67
+assert sum(row["status"] == "pending" for row in rows) == 5
+for row in rows:
+    assert set(row) == (common | address if row["status"] == "confirmed" else common)
+    if row["status"] == "confirmed":
+        assert all(row[key] for key in address)
 os.makedirs(os.path.join(TGT, "src/data"), exist_ok=True)
 shutil.copy2(args.locations, os.path.join(TGT, "src/data/locations-72.json"))
 
-open(os.path.join(TGT, "src/config/locations-72.ts"), "w", encoding="utf-8").write('''/**
+(TGT / "src/config/locations-72.ts").write_text('''/**
  * Les 72 emplacements centres d'achat (ordre de Matt 2026-12-14).
  * 67 confirmés affichés avec adresse; 5 en attente marqués « à venir »
  * sans adresse (adresse non établie — ne jamais inventer).
@@ -150,9 +187,9 @@ export interface Centre72 {
 export const centres72 = data.locations as Centre72[];
 export const centres72Confirmed = centres72.filter((c) => c.status === "confirmed");
 export const centres72Pending = centres72.filter((c) => c.status === "pending");
-''')
+''', encoding="utf-8")
 
-open(os.path.join(TGT, "src/config/locations-72.test.ts"), "w", encoding="utf-8").write('''import { describe, expect, it } from "vitest";
+(TGT / "src/config/locations-72.test.ts").write_text('''import { describe, expect, it } from "vitest";
 import { centres72, centres72Confirmed, centres72Pending } from "./locations-72";
 
 describe("72 emplacements centres d'achat", () => {
@@ -175,7 +212,7 @@ describe("72 emplacements centres d'achat", () => {
     }
   });
 });
-''')
+''', encoding="utf-8")
 
 def fix_locations_page(s):
     s = s.replace(
@@ -244,7 +281,7 @@ edit("src/routes/locations.index.tsx", fix_locations_page)
 # Clone note, signed.
 os.makedirs(os.path.join(TGT, "docs"), exist_ok=True)
 domain_line = f"\n- Domaine canonique de la marque réglé à `{args.domain}` dans `src/config/brands.ts`." if args.domain else ""
-open(os.path.join(TGT, "docs/CLONE-PPPMTL-2026-12-14.md"), "w", encoding="utf-8").write(f'''# Clone pppmtl → {REPO} ({BNAME}) — 2026-12-14 — Taktak
+(TGT / "docs/CLONE-PPPMTL-2026-12-14.md").write_text(f'''# Clone pppmtl → {REPO} ({BNAME}) — 2026-12-14 — Taktak
 
 Ordre de Matt 2026-12-14 18:22 EST : cloner pppmtl dans chaque dépôt de marque, même exact sauf logo/texte, + les 72 adresses centres d'achat.
 
@@ -265,18 +302,17 @@ Ordre de Matt 2026-12-14 18:22 EST : cloner pppmtl dans chaque dépôt de marque
 - 67 confirmés affichés avec adresse; 5 en attente marqués « à venir » sans adresse (adresse non établie, jamais inventée). Références fiscales et adresses candidates retirées de la copie publique.
 
 — Taktak
-''')
-
-# Remove bootstrap payload + workflow.
-shutil.rmtree(os.path.join(TGT, ".clone-bootstrap"), ignore_errors=True)
-bw = os.path.join(TGT, ".github/workflows/clone-bootstrap.yml")
-if os.path.exists(bw):
-    os.remove(bw)
+''', encoding="utf-8")
 
 # Asserts canoniques.
-brands = open(os.path.join(TGT, "src/config/brands.ts"), encoding="utf-8").read()
+brands = (TGT / "src/config/brands.ts").read_text(encoding="utf-8")
 assert f'DEFAULT_BRAND_ID: BrandId = "{BID}"' in brands
 assert '"(450) 999-4999"' in brands
-delivery = open(os.path.join(TGT, "src/config/delivery.ts"), encoding="utf-8").read()
+delivery = (TGT / "src/config/delivery.ts").read_text(encoding="utf-8")
 assert "DELIVERY_FEE_CENTS = 500" in delivery
-print(f"OK {REPO} brand={BID} copied={copied}")
+if args.check_only:
+    print(f"CHECKED {REPO} brand={BID} copied={copied}; target unchanged")
+else:
+    publish_candidate(TGT, target)
+    print(f"OK {REPO} brand={BID} copied={copied}")
+staging.cleanup()
