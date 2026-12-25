@@ -1,3 +1,5 @@
+2026-12-25 | Claude (mission Matt) | claude/search-highlight-20261225 → PR | fusion, aucun déploiement | Surlignage de recherche décalé corrigé + 4 tests | rien à faire côté code
+
 2026-12-25 | KLEAN | klean/xss-qx66-20261225 → PR | PR ouverte | Correctif XSS GHSA-qx66-fv34-fjm8 (react-start 1.168.60) | CI puis fusion; aucun déploiement fait
 
 2026-12-20 | Codex | clone-pppmtl-2026-12-14 → PR #2 | brouillon | Annuaire public de 67 centres intégré au site Déjeuner de #1 avec compte 5 en attente | CI de l’arbre exact à suivre.
