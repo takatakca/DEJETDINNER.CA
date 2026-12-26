@@ -1,3 +1,4 @@
+2026-12-26 | Claude (lane Claude) | claude/deps-audit-20261226 → PR | done, non déployé | Dépendances : alerte haute zod corrigée (^4.6.7, aucun import direct), vitest 5.1.2 ; restent 2 modérées minimatch (dev). Build, typecheck, lint, tests, SQL + 14 tests PostgreSQL 16 en local. CI non lancée [skip ci] | rien côté dépendances
 2026-12-25 | Claude (mission Matt) | claude/search-highlight-20261225 → PR | fusion, aucun déploiement | Surlignage de recherche décalé corrigé + 4 tests | rien à faire côté code
 
 2026-12-25 | KLEAN | klean/xss-qx66-20261225 → PR | PR ouverte | Correctif XSS GHSA-qx66-fv34-fjm8 (react-start 1.168.60) | CI puis fusion; aucun déploiement fait
