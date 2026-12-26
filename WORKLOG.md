@@ -1,3 +1,4 @@
+2026-12-26 | Claude C6 | claude/c6-audit-minimatch → PR | done, non déployé | typescript-eslint 8.77.0 : 2 alertes minimatch modérées (dev) → 0 ; build, tsc, lint, 308/308 avec PostgreSQL 16 en local | fusion après CI verte ; aucun déploiement
 2026-12-26 | Claude (lane Claude) | claude/deps-audit-20261226 → PR | done, non déployé | Dépendances : alerte haute zod corrigée (^4.6.7, aucun import direct), vitest 5.1.2 ; restent 2 modérées minimatch (dev). Build, typecheck, lint, tests, SQL + 14 tests PostgreSQL 16 en local. CI non lancée [skip ci] | rien côté dépendances
 2026-12-25 | Claude (mission Matt) | claude/search-highlight-20261225 → PR | fusion, aucun déploiement | Surlignage de recherche décalé corrigé + 4 tests | rien à faire côté code
 
